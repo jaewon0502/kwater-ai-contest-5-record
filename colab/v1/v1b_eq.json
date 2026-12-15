@@ -1,0 +1,50 @@
+{
+ "tag": "v1b_eq",
+ "variant": "B_thr",
+ "judge": "data/expb/judge/results.json",
+ "judge_folds": [
+  0,
+  1,
+  2
+ ],
+ "partial": false,
+ "adapter_run": "expB_v1h_v1c_all",
+ "epoch": 3,
+ "adapter_sha256": "bb7441494796fd71dccd972e910c9726d6bca7e767f1ac01ee63803612daf932",
+ "prompt": "prompts/system_prompt_v1c_h.txt",
+ "assets_json": "submission_v1/assets.json",
+ "readme": "submission_v1/README.md",
+ "rehearse_variants": [
+  "normal"
+ ],
+ "rehearse_kit10": false,
+ "rehearse_bench_normal_runs": 1,
+ "purpose": "v1b settings (normal sentences, same thresholds, batch, pool) on the current runtime code: one bench200 normal run, compared byte for byte on the Mac with rehearsal/v1b/out_bench_normal_a (code e25a18b). The text-variant ZIPs v1b_mev/v1b_mlc/v1b_aug carry this runtime code.",
+ "config": {
+  "normal": {
+   "header_thresholds": {
+    "fall_height": 0.233883,
+    "slip_trip": 0.334733,
+    "caught_in_machine": 0.245481,
+    "struck_by_lifting": 0.130743,
+    "electrical_energy": 0.217931,
+    "fire_explosion": 0.302759,
+    "chemical_exposure": 0.205929,
+    "other": 0.150867
+   }
+  },
+  "min": {
+   "header_thresholds": {
+    "fall_height": 0.233883,
+    "slip_trip": 0.334733,
+    "caught_in_machine": 0.245481,
+    "struck_by_lifting": 0.130743,
+    "electrical_energy": 0.217931,
+    "fire_explosion": 0.302759,
+    "chemical_exposure": 0.205929,
+    "other": 0.150867
+   },
+   "text_mode": "min_text"
+  }
+ }
+}

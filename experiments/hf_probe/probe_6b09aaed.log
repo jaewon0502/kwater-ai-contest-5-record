@@ -1,0 +1,179 @@
+
+===== environment =====
+{
+ "nvidia_smi": "NVIDIA L4, 23034 MiB, 620.70.06",
+ "python": "3.12.3",
+ "platform": "Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.39",
+ "cpu_count": 8,
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "cudnn": 91900,
+ "cuda_available": true,
+ "device": "NVIDIA L4",
+ "capability": "8.9",
+ "bf16": true,
+ "is_flash_attention_available": true,
+ "flash_sdp_enabled": true,
+ "mem_efficient_sdp_enabled": true,
+ "free_g": "total        used        free      shared  buff/cache   available\nMem:              30           3           3           0          23          26",
+ "preinstalled": "accelerate                1.7.0\nhuggingface-hub           0.32.4\ntokenizers                0.21.4\ntorch                     2.11.0+cu128\ntorchvision               0.26.0+cu128\ntransformers              4.52.4"
+}
+
+===== wheel download + offline install (server style) =====
+4 kB)
+Collecting accelerate==1.10.1
+  Downloading accelerate-1.10.1-py3-none-any.whl.metadata (19 kB)
+Collecting huggingface-hub==0.36.0
+  Downloading huggingface_hub-0.36.0-py3-none-any.whl.metadata (14 kB)
+Collecting tokenizers==0.22.1
+  Downloading tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+Downloading transformers-4.57.1-py3-none-any.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 55.1 MB/s eta 0:00:00
+Downloading peft-0.17.1-py3-none-any.whl (504 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 504.9/504.9 kB 9.4 MB/s eta 0:00:00
+Downloading accelerate-1.10.1-py3-none-any.whl (374 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 374.9/374.9 kB 7.9 MB/s eta 0:00:00
+Downloading huggingface_hub-0.36.0-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.1/566.1 kB 121.4 MB/s eta 0:00:00
+Downloading tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 176.1 MB/s eta 0:00:00
+Saved /tmp/probe/wheelhouse/transformers-4.57.1-py3-none-any.whl
+Saved /tmp/probe/wheelhouse/peft-0.17.1-py3-none-any.whl
+Saved /tmp/probe/wheelhouse/accelerate-1.10.1-py3-none-any.whl
+Saved /tmp/probe/wheelhouse/huggingface_hub-0.36.0-py3-none-any.whl
+Saved /tmp/probe/wheelhouse/tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Successfully downloaded transformers peft accelerate huggingface-hub tokenizers
+ 1.10.1-py3-none-any.whl
+Processing /tmp/probe/wheelhouse/huggingface_hub-0.36.0-py3-none-any.whl
+Processing /tmp/probe/wheelhouse/tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Installing collected packages: transformers, tokenizers, peft, huggingface-hub, accelerate
+  Attempting uninstall: transformers
+    Found existing installation: transformers 4.52.4
+    Not uninstalling transformers at /usr/local/lib/python3.12/dist-packages, outside environment /tmp/probe/venv
+    Can't uninstall 'transformers'. No files were found to uninstall.
+  Attempting uninstall: tokenizers
+    Found existing installation: tokenizers 0.21.4
+    Not uninstalling tokenizers at /usr/local/lib/python3.12/dist-packages, outside environment /tmp/probe/venv
+    Can't uninstall 'tokenizers'. No files were found to uninstall.
+  Attempting uninstall: huggingface-hub
+    Found existing installation: huggingface-hub 0.32.4
+    Not uninstalling huggingface-hub at /usr/local/lib/python3.12/dist-packages, outside environment /tmp/probe/venv
+    Can't uninstall 'huggingface-hub'. No files were found to uninstall.
+  Attempting uninstall: accelerate
+    Found existing installation: accelerate 1.7.0
+    Not uninstalling accelerate at /usr/local/lib/python3.12/dist-packages, outside environment /tmp/probe/venv
+    Can't uninstall 'accelerate'. No files were found to uninstall.
+Successfully installed accelerate-1.10.1 huggingface-hub-0.36.0 peft-0.17.1 tokenizers-0.22.1 transformers-4.57.1
+
+===== public base model: download, load, synthetic generation =====
+{"max_pixels": 393216, "batch": 8, "mixed_sizes": false, "new_tokens": 128, "input_len_min": 378, "input_len_max": 378, "padded": false, "prefill_sec": 0.917, "total_sec": 6.65, "sec_per_step": 0.0451, "peak_gib": 9.03}
+{"max_pixels": 393216, "batch": 8, "mixed_sizes": true, "new_tokens": 128, "input_len_min": 326, "input_len_max": 400, "padded": true, "prefill_sec": 0.994, "total_sec": 9.18, "sec_per_step": 0.0645, "peak_gib": 9.07}
+{"max_pixels": 393216, "batch": 16, "mixed_sizes": false, "new_tokens": 128, "input_len_min": 378, "input_len_max": 378, "padded": false, "prefill_sec": 1.96, "total_sec": 8.42, "sec_per_step": 0.0509, "peak_gib": 9.79}
+{"max_pixels": 393216, "batch": 16, "mixed_sizes": true, "new_tokens": 128, "input_len_min": 326, "input_len_max": 400, "padded": true, "prefill_sec": 2.097, "total_sec": 14.1, "sec_per_step": 0.0945, "peak_gib": 9.87}
+{"max_pixels": 1048576, "batch": 8, "mixed_sizes": false, "new_tokens": 128, "input_len_min": 614, "input_len_max": 614, "padded": false, "prefill_sec": 1.658, "total_sec": 7.73, "sec_per_step": 0.0478, "peak_gib": 9.52}
+{"max_pixels": 1048576, "batch": 8, "mixed_sizes": true, "new_tokens": 128, "input_len_min": 326, "input_len_max": 998, "padded": true, "prefill_sec": 2.541, "total_sec": 15.45, "sec_per_step": 0.1016, "peak_gib": 10.19}
+{"max_pixels": 1048576, "batch": 16, "mixed_sizes": false, "new_tokens": 128, "input_len_min": 614, "input_len_max": 614, "padded": false, "prefill_sec": 3.36, "total_sec": 10.6, "sec_per_step": 0.057, "peak_gib": 10.75}
+{"max_pixels": 1048576, "batch": 16, "mixed_sizes": true, "new_tokens": 128, "input_len_min": 326, "input_len_max": 998, "padded": true, "prefill_sec": 5.137, "total_sec": 25.47, "sec_per_step": 0.1601, "peak_gib": 12.09}
+INNER_RESULT {"versions": {"transformers": "4.57.1", "peft": "0.17.1", "accelerate": "1.10.1", "tokenizers": "0.22.1", "huggingface_hub": "0.36.0", "torch": "2.11.0+cu128"}, "download_sec": 30.5, "load_sec": 14.1, "weights_gib": 8.27, "generation": [{"max_pixels": 393216, "batch": 8, "mixed_sizes": false, "new_tokens": 128, "input_len_min": 378, "input_len_max": 378, "padded": false, "prefill_sec": 0.917, "total_sec": 6.65, "sec_per_step": 0.0451, "peak_gib": 9.03}, {"max_pixels": 393216, "batch": 8, "mixed_sizes": true, "new_tokens": 128, "input_len_min": 326, "input_len_max": 400, "padded": true, "prefill_sec": 0.994, "total_sec": 9.18, "sec_per_step": 0.0645, "peak_gib": 9.07}, {"max_pixels": 393216, "batch": 16, "mixed_sizes": false, "new_tokens": 128, "input_len_min": 378, "input_len_max": 378, "padded": false, "prefill_sec": 1.96, "total_sec": 8.42, "sec_per_step": 0.0509, "peak_gib": 9.79}, {"max_pixels": 393216, "batch": 16, "mixed_sizes": true, "new_tokens": 128, "input_len_min": 326, "input_len_max": 400, "padded": true, "prefill_sec": 2.097, "total_sec": 14.1, "sec_per_step": 0.0945, "peak_gib": 9.87}, {"max_pixels": 1048576, "batch": 8, "mixed_sizes": false, "new_tokens": 128, "input_len_min": 614, "input_len_max": 614, "padded": false, "prefill_sec": 1.658, "total_sec": 7.73, "sec_per_step": 0.0478, "peak_gib": 9.52}, {"max_pixels": 1048576, "batch": 8, "mixed_sizes": true, "new_tokens": 128, "input_len_min": 326, "input_len_max": 998, "padded": true, "prefill_sec": 2.541, "total_sec": 15.45, "sec_per_step": 0.1016, "peak_gib": 10.19}, {"max_pixels": 1048576, "batch": 16, "mixed_sizes": false, "new_tokens": 128, "input_len_min": 614, "input_len_max": 614, "padded": false, "prefill_sec": 3.36, "total_sec": 10.6, "sec_per_step": 0.057, "peak_gib": 10.75}, {"max_pixels": 1048576, "batch": 16, "mixed_sizes": true, "new_tokens": 128, "input_len_min": 326, "input_len_max": 998, "padded": true, "prefill_sec": 5.137, "total_sec": 25.47, "sec_per_step": 0.1601, "peak_gib": 12.09}]}
+ 0%|          | 0.00/269 [00:00<?, ?B/s][A
+generation_config.json: 100%|██████████| 269/269 [00:00<00:00, 2.17MB/s]
+
+
+README.md:   0%|          | 0.00/7.13k [00:00<?, ?B/s][A
+README.md: 100%|██████████| 7.13k/7.13k [00:00<00:00, 54.5MB/s]
+
+
+merges.txt:   0%|          | 0.00/1.67M [00:00<?, ?B/s][A
+
+.gitattributes:   0%|          | 0.00/1.52k [00:00<?, ?B/s][A
+.gitattributes: 100%|██████████| 1.52k/1.52k [00:00<00:00, 17.9MB/s]
+
+
+chat_template.json:   0%|          | 0.00/5.50k [00:00<?, ?B/s][A
+chat_template.json: 100%|██████████| 5.50k/5.50k [00:00<00:00, 2.57MB/s]
+
+
+model.safetensors.index.json:   0%|          | 0.00/64.7k [00:00<?, ?B/s][A
+
+preprocessor_config.json:   0%|          | 0.00/390 [00:00<?, ?B/s][A
+model.safetensors.index.json: 100%|██████████| 64.7k/64.7k [00:00<00:00, 50.6MB/s]
+
+preprocessor_config.json: 100%|██████████| 390/390 [00:00<00:00, 1.25MB/s]
+
+
+config.json:   0%|          | 0.00/1.50k [00:00<?, ?B/s][A
+config.json: 100%|██████████| 1.50k/1.50k [00:00<00:00, 16.1MB/s]
+
+
+tokenizer_config.json:   0%|          | 0.00/10.9k [00:00<?, ?B/s][A
+tokenizer_config.json: 100%|██████████| 10.9k/10.9k [00:00<00:00, 23.5MB/s]
+
+
+video_preprocessor_config.json:   0%|          | 0.00/385 [00:00<?, ?B/s][A
+video_preprocessor_config.json: 100%|██████████| 385/385 [00:00<00:00, 4.57MB/s]
+
+
+tokenizer.json:   0%|          | 0.00/7.03M [00:00<?, ?B/s][A
+
+vocab.json:   0%|          | 0.00/2.78M [00:00<?, ?B/s][A
+merges.txt: 100%|██████████| 1.67M/1.67M [00:00<00:00, 18.4MB/s]
+
+vocab.json: 100%|██████████| 2.78M/2.78M [00:00<00:00, 39.0MB/s]
+
+tokenizer.json: 100%|██████████| 7.03M/7.03M [00:00<00:00, 68.0MB/s]
+
+
+model-00002-of-00002.safetensors:   0%|          | 9.61k/3.91G [00:01<114:11:53, 9.51kB/s][A
+
+model-00001-of-00002.safetensors:   5%|▌         | 256M/4.97G [00:01<00:18, 251MB/s][A
+
+model-00002-of-00002.safetensors:  15%|█▌        | 604M/3.91G [00:02<00:10, 308MB/s]      [A
+
+model-00001-of-00002.safetensors:  11%|█         | 536M/4.97G [00:03<00:26, 169MB/s][A
+
+model-00001-of-00002.safetensors:  26%|██▌       | 1.27G/4.97G [00:04<00:10, 365MB/s][A
+
+model-00002-of-00002.safetensors:  27%|██▋       | 1.07G/3.91G [00:04<00:10, 265MB/s][A
+
+model-00001-of-00002.safetensors:  45%|████▍     | 2.21G/4.97G [00:05<00:05, 512MB/s][A
+
+model-00002-of-00002.safetensors:  39%|███▉      | 1.54G/3.91G [00:05<00:07, 303MB/s][A
+
+model-00002-of-00002.safetensors:  50%|████▉     | 1.95G/3.91G [00:09<00:10, 194MB/s][A
+
+model-00001-of-00002.safetensors:  63%|██████▎   | 3.15G/4.97G [00:17<00:12, 148MB/s][A
+
+Fetching 14 files:  86%|████████▌ | 12/14 [00:20<00:03,  1.67s/it][A
+
+model-00002-of-00002.safetensors:  50%|████▉     | 1.95G/3.91G [00:19<00:10, 194MB/s][A
+
+model-00002-of-00002.safetensors:  79%|███████▉  | 3.10G/3.91G [00:23<00:07, 107MB/s][A
+
+model-00001-of-00002.safetensors:  82%|████████▏ | 4.09G/4.97G [00:24<00:06, 138MB/s][A
+
+model-00002-of-00002.safetensors:  89%|████████▊ | 3.46G/3.91G [00:25<00:03, 115MB/s][A
+
+model-00002-of-00002.safetensors: 100%|██████████| 3.91G/3.91G [00:28<00:00, 119MB/s][A
+model-00002-of-00002.safetensors: 100%|██████████| 3.91G/3.91G [00:28<00:00, 135MB/s]
+
+
+Fetching 14 files:  93%|█████████▎| 13/14 [00:29<00:02,  2.23s/it][A
+
+model-00001-of-00002.safetensors: 100%|██████████| 4.97G/4.97G [00:30<00:00, 144MB/s][A
+model-00001-of-00002.safetensors: 100%|██████████| 4.97G/4.97G [00:30<00:00, 164MB/s]
+
+
+Fetching 14 files: 100%|██████████| 14/14 [00:30<00:00,  2.18s/it][A
+Fetching 14 files: 100%|██████████| 14/14 [00:30<00:00,  2.18s/it]
+
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][A
+
+Loading checkpoint shards:  50%|█████     | 1/2 [00:05<00:05,  5.45s/it][A
+
+Loading checkpoint shards: 100%|██████████| 2/2 [00:14<00:00,  7.29s/it][A
+Loading checkpoint shards: 100%|██████████| 2/2 [00:14<00:00,  7.02s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+PROBE_RESULT {"env": {"nvidia_smi": "NVIDIA L4, 23034 MiB, 620.70.06", "python": "3.12.3", "platform": "Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.39", "cpu_count": 8, "torch": "2.11.0+cu128", "cuda": "12.8", "cudnn": 91900, "cuda_available": true, "device": "NVIDIA L4", "capability": "8.9", "bf16": true, "is_flash_attention_available": true, "flash_sdp_enabled": true, "mem_efficient_sdp_enabled": true, "free_g": "total        used        free      shared  buff/cache   available\nMem:              30           3           3           0          23          26", "preinstalled": "accelerate                1.7.0\nhuggingface-hub           0.32.4\ntokenizers                0.21.4\ntorch                     2.11.0+cu128\ntorchvision               0.26.0+cu128\ntransformers              4.52.4"}, "install": {"download_rc": 0, "download_sec": 2.6, "install_rc": 0, "install_sec": 8.2, "venv_rc": 0}, "model": {"versions": {"transformers": "4.57.1", "peft": "0.17.1", "accelerate": "1.10.1", "tokenizers": "0.22.1", "huggingface_hub": "0.36.0", "torch": "2.11.0+cu128"}, "download_sec": 30.5, "load_sec": 14.1, "weights_gib": 8.27, "generation": [{"max_pixels": 393216, "batch": 8, "mixed_sizes": false, "new_tokens": 128, "input_len_min": 378, "input_len_max": 378, "padded": false, "prefill_sec": 0.917, "total_sec": 6.65, "sec_per_step": 0.0451, "peak_gib": 9.03}, {"max_pixels": 393216, "batch": 8, "mixed_sizes": true, "new_tokens": 128, "input_len_min": 326, "input_len_max": 400, "padded": true, "prefill_sec": 0.994, "total_sec": 9.18, "sec_per_step": 0.0645, "peak_gib": 9.07}, {"max_pixels": 393216, "batch": 16, "mixed_sizes": false, "new_tokens": 128, "input_len_min": 378, "input_len_max": 378, "padded": false, "prefill_sec": 1.96, "total_sec": 8.42, "sec_per_step": 0.0509, "peak_gib": 9.79}, {"max_pixels": 393216, "batch": 16, "mixed_sizes": true, "new_tokens": 128, "input_len_min": 326, "input_len_max": 400, "padded": true, "prefill_sec": 2.097, "total_sec": 14.1, "sec_per_step": 0.0945, "peak_gib": 9.87}, {"max_pixels": 1048576, "batch": 8, "mixed_sizes": false, "new_tokens": 128, "input_len_min": 614, "input_len_max": 614, "padded": false, "prefill_sec": 1.658, "total_sec": 7.73, "sec_per_step": 0.0478, "peak_gib": 9.52}, {"max_pixels": 1048576, "batch": 8, "mixed_sizes": true, "new_tokens": 128, "input_len_min": 326, "input_len_max": 998, "padded": true, "prefill_sec": 2.541, "total_sec": 15.45, "sec_per_step": 0.1016, "peak_gib": 10.19}, {"max_pixels": 1048576, "batch": 16, "mixed_sizes": false, "new_tokens": 128, "input_len_min": 614, "input_len_max": 614, "padded": false, "prefill_sec": 3.36, "total_sec": 10.6, "sec_per_step": 0.057, "peak_gib": 10.75}, {"max_pixels": 1048576, "batch": 16, "mixed_sizes": true, "new_tokens": 128, "input_len_min": 326, "input_len_max": 998, "padded": true, "prefill_sec": 5.137, "total_sec": 25.47, "sec_per_step": 0.1601, "peak_gib": 12.09}]}, "model_rc": 0, "wall_sec": 187.0}
+Hint: If the job is still running, use `hf jobs logs -f Jaewon0502/6b09aaed54072e8b716a186e` to stream new logs until it completes.

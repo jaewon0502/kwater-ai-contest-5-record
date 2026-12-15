@@ -1,0 +1,69 @@
+{
+ "tag": "v1c",
+ "variant": "ABc_logit",
+ "judge": "data/expb/judge/results.json",
+ "judge_folds": [
+  0,
+  1,
+  2
+ ],
+ "partial": false,
+ "adapter_run": "expB_v1h_v1c_all",
+ "epoch": 3,
+ "adapter_sha256": "bb7441494796fd71dccd972e910c9726d6bca7e767f1ac01ee63803612daf932",
+ "prompt": "prompts/system_prompt_v1c_h.txt",
+ "assets_json": "submission_v1c/assets.json",
+ "readme": "submission_v1c/README.md",
+ "rehearse_variants": [
+  "normal"
+ ],
+ "config": {
+  "normal": {
+   "header_thresholds": {
+    "fall_height": 0.344082,
+    "slip_trip": 0.332469,
+    "caught_in_machine": 0.198959,
+    "struck_by_lifting": 0.132718,
+    "electrical_energy": 0.217931,
+    "fire_explosion": 0.302759,
+    "chemical_exposure": 0.205929,
+    "other": 0.290791
+   },
+   "fusion_probe": "probe_a.npz",
+   "fusion_weight_a": 0.5,
+   "fusion_mode": "logit",
+   "fusion_codes": [
+    "fall_height",
+    "slip_trip",
+    "caught_in_machine",
+    "struck_by_lifting",
+    "other"
+   ]
+  },
+  "min": {
+   "header_thresholds": {
+    "fall_height": 0.344082,
+    "slip_trip": 0.332469,
+    "caught_in_machine": 0.198959,
+    "struck_by_lifting": 0.132718,
+    "electrical_energy": 0.217931,
+    "fire_explosion": 0.302759,
+    "chemical_exposure": 0.205929,
+    "other": 0.290791
+   },
+   "fusion_probe": "probe_a.npz",
+   "fusion_weight_a": 0.5,
+   "fusion_mode": "logit",
+   "fusion_codes": [
+    "fall_height",
+    "slip_trip",
+    "caught_in_machine",
+    "struck_by_lifting",
+    "other"
+   ],
+   "text_mode": "min_text"
+  }
+ },
+ "fusion_probe_src": "/content/drive/MyDrive/kwater/code/probe_a_qwen_lastmean_mergermean.npz",
+ "fusion_probe_sha256": "7cc3abff1a22401d12f20bae009dd7193d940b015875e73a64cd7846bee4d3e8"
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "seed": 42,
+  "assets": [
+    {
+      "kind": "model",
+      "name": "Qwen3.8-27B",
+      "source": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "license": "Apache-2.0 (저장소의 LICENSE는 제출물 model/LICENSE sha256:bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a 와 같은 파일)",
+      "use": "LoRA 어댑터 학습의 기반 모델(bf16). 제출물에는 넣지 않음"
+    },
+    {
+      "kind": "model",
+      "name": "Qwen3.8-27B EXL3 4.00bpw (turboderp 양자화본)",
+      "source": "https://huggingface.co/turboderp/Qwen3.8-27B-exl3",
+      "revision": "113cf7ab958054860e43fb7f3063b1af19171095 (가지 4.00bpw). 저장소 주인 turboderp가 exllamav3 1.4.2로 양자화한 판(본체 4.0비트, 출력층 6비트, 보정 250행×2,048열, codebook mul1)이며 이 팀이 양자화하지 않음. 어느 Qwen3.8-27B 커밋에서 양자화했는지는 quantization_config.json에 없음. 학습에 쓴 rev 37561816과 견주면 tokenizer.json·vocab.json·merges.txt·preprocessor_config.json·video_preprocessor_config.json·LICENSE는 같고, config.json은 quantization_config가 더해진 것 말고는 같으며, chat_template.jinja와 tokenizer_config.json이 달라, 그보다 앞선 커밋에서 양자화했을 수 있음(두 커밋의 가중치가 같은지는 확인하지 않음. 실행기 big/exl3gen.py는 대화 틀을 직접 쓰므로 두 파일의 차이는 출력에 닿지 않음). model/의 17개 파일은 이 revision에서 받은 그대로이며, 받을 때 Hub가 알려 준 값(huggingface_hub의 내려받기 기록: LFS 파일 3개는 sha256, git에 저장된 14개는 git 객체 id)과 17개 모두 같음. 가중치 두 조각: 제출물 model/model-00001-of-00002.safetensors sha256:b1e7fcc53a2bb211460ebb65e329cdb7a5af8bd819dcbcd89e06f0ccc041e590, 제출물 model/model-00002-of-00002.safetensors sha256:c6d72f51b0cd99510239b264fef37bc26c950e6843f35421ce4830d4f87f8c05",
+      "license": "Apache-2.0 (제출물 model/LICENSE)",
+      "use": "현장 사진 판정 추론(우리가 학습한 LoRA 어댑터를 실행 중에 얹음)"
+    },
+    {
+      "kind": "model",
+      "name": "직접 학습한 LoRA 어댑터 (실험 B, v1h 형식, Qwen3.8-27B)",
+      "source": "대회 제공 학습 데이터로 이 팀이 학습. 학습 코드는 학습 저장소(06_코드 저장소의 big-exl3 가지, 이 ZIP에 없음)의 kw/convert.py(학습 형식 v1h_v1c, 1,044행) → 커밋 d74e1fa의 big/sandbox_train27.sh → kw/train_lora.py·kw/qwen35.py. Hugging Face 비공개 샌드박스 NVIDIA A100-SXM4-80GB 1장(이미지 pytorch/pytorch:2.11.0-cuda12.8-cudnn9-devel), 학습 5,277초",
+      "revision": "expB_v1h_v1c_all_big27 epoch-3: Qwen3.8-27B 위 LoRA r=16, alpha=32, dropout 0.05, 언어 모델 층만(496모듈, 학습 파라미터 116,727,808개), 학습률 1e-4, 기울기 누적 16, 3에폭 198스텝, 시드 42, 학습 행 1,044개, 프롬프트 system_prompt_v1c_h.txt(제출물 system_prompt.txt sha256:4a3d39a13bfdb731a6964d5ef9bef6f1bf0a4494801d52b01ac10f2b979075ee 와 같은 파일), bf16 저장(제출물 adapter/adapter_model.safetensors sha256:469c9b062ca201ad9f36889fa52ef8623f60d632012b5f93738b06703884d433). 임계값을 정할 때 쓴 3-fold 어댑터(expB_v1h_v1c_f0/f1/f2_big27 epoch-3)는 제출물에 넣지 않음. 단계별 손실은 학습 저장소의 big/repro27/reference_train27.json",
+      "license": "이 팀의 저작물. Apache-2.0 기반 모델의 조건을 따르며, 학습 데이터 이용 조건(대회 참가 목적)에 묶임",
+      "use": "위험 유형별 Y/N 머리줄(Y 확률에 유형별 임계값을 걸어 판정)과 근거, 예방수칙, 가능성·중대성 점수 생성"
+    },
+    {
+      "kind": "model",
+      "name": "DINOv2-small (facebook/dinov2-small, 제출물에 넣지 않음)",
+      "source": "https://huggingface.co/facebook/dinov2-small",
+      "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056 (model.safetensors sha256:ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1, 학습 저장소의 kw/groups.py가 불러오기 전에 이 값과 대조)",
+      "license": "Apache-2.0 (고정한 revision의 모델 카드 머리말 license: apache-2.0)",
+      "use": "학습 사진 1,045장 가운데 거의 같은 사진끼리 묶을 때 맥 CPU(float32)에서 씀(학습 저장소의 kw/groups.py, 지각 해시와 함께; 학습 저장소의 splits/groups_v1.csv). 이 묶음으로 3·5-fold를 나눴고(학습 저장소의 splits/folds_v1_k3_seed42.json), 임계값을 정한 3-fold 어댑터와 그 교차 검증 예측이 이 fold를 따름. 제출물과 실행에는 쓰지 않음"
+    },
+    {
+      "kind": "model",
+      "name": "Qwen3-VL-4B-Instruct + 이 팀의 4B LoRA 어댑터 (앞선 4B 모델, 제출물에 넣지 않음)",
+      "source": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct. LoRA 어댑터는 대회 제공 학습 데이터로 이 팀이 학습(06_코드 저장소의 kw/train_lora.py, 실험 B)",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17 (대회 베이스라인 kwater-baseline.zip의 base_model과 같은 revision). 어댑터: 3-fold expB_v1h_v1c_f0/f1/f2 epoch-3, 전체 데이터 expB_v1h_v1c_all epoch-3",
+      "license": "Apache-2.0 (기반 모델). 어댑터는 이 팀의 저작물이며 학습 데이터 이용 조건(대회 참가 목적)에 묶임",
+      "use": "예방수칙 사례집 v2의 사례를 고르는 낱말을 정할 때, 이 모델이 쓴 판단 근거 문장을 읽고 고르는 규칙을 그 출력에 적용해 봄: 3-fold 어댑터로 학습 사진 1,045장을 낸 교차 검증 출력(val_e3)과 전체 데이터 어댑터로 bench200을 낸 리허설 출력(v1b, v1c). 이 27B 제출물의 실행에는 쓰지 않음"
+    },
+    {
+      "kind": "data",
+      "name": "K-water 해커톤 학습 데이터",
+      "source": "참가자 공개 kwater-train.zip (train.jsonl, images/)",
+      "revision": "배포 데이터 1,045장 (운영사 표기 sha256:eb7c676df7f8d937dc89cefb1955072fb0c5a19f4419309e123a51e9a7e0ca5d)",
+      "license": "대회 참가 목적 이용 허용",
+      "use": "교차 검증 fold 나누기(사진을 DINOv2-small과 지각 해시로 묶음, 맥 CPU), LoRA 어댑터 학습(1,045행 중 위험 항목이 희귀 3종뿐인 1행을 뺀 1,044행, 사진은 JPEG로 다시 저장), 위험 유형별 임계값 결정(같은 데이터의 3-fold 교차 검증 예측, 4비트 EXL3 판 기준), 라벨 통계로 만든 코드별 기본 점수와 기본 법령 조문(kw/rt/hazard_defaults.json, kw/rt/law_defaults.json), 예방수칙 사례집의 (위험 유형, 조문) 조합과 사례를 고르는 낱말을 정할 때 라벨의 (위험 유형, 조문) 집계와 판단 근거·예방수칙 문장을 참고하고 그 규칙을 라벨 조문으로 잼(같은 문장은 사례집에 없음). 사진과 라벨 문장은 제출물에 넣지 않음"
+    },
+    {
+      "kind": "data",
+      "name": "산업안전보건기준에 관한 규칙 조문(laws.jsonl)",
+      "source": "운영사 제공 kwater-baseline.zip 의 assets/laws.jsonl 을 수정 없이 사용. 원 출처: 국가법령정보센터 https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=273603&efYd=20260302",
+      "revision": "법령 버전 273603, 시행 2026-03-02, 2,871행 (제출물 laws.jsonl sha256:1408b69db444cf90b31f9bebb4a773a30fa4362739e50b22c95f3bbe0e75bd9d)",
+      "license": "대회 참가 목적 이용 허용(운영사 제공본). 법령 본문은 저작권법 제7조의 보호받지 못하는 저작물",
+      "use": "출처(references)로 적는 조문 번호가 실제로 있는 조문인지 확인"
+    },
+    {
+      "kind": "data",
+      "name": "예방수칙 사례집 v2 (caselib.json)",
+      "source": "이 팀이 만든 고정 사례 47건(문장 46건, 모델 문장을 두는 규칙 1건)을 생성형 AI가 씀. 사례집 v1(45건)은 Anthropic Claude Fable(Claude Code의 계획 세션)이 학습 라벨의 (위험 유형, 조문) 조합 집계를 바탕으로 사례를 정하고 제공된 laws.jsonl의 조문을 보고 썼고, Anthropic Claude Opus(Claude Code)가 이를 고쳐 v2를 만듦. Opus 세션은 문장을 쓰기 전에 학습 라벨의 판단 근거·예방수칙 문장 표본과 (위험 유형, 첫 조문) 집계를 읽었고, 사례를 고르는 낱말은 학습 라벨의 판단 근거 문장과 이 팀의 앞선 4B 모델(Qwen3-VL-4B-Instruct + 이 팀의 LoRA 어댑터, 위 항목)이 쓴 3-fold 교차 검증 출력과 bench200 리허설 출력의 판단 근거 문장을 보고 정한 뒤 그 규칙으로 고른 조문이 라벨 조문과 맞는 정도를 잼. 예방수칙 46문장 가운데 라벨 문장과 같은 문장은 없고, 라벨 예방수칙과 20자 이상 겹치는 구절이 있는 문장은 공백을 넣어 세면 6개(가장 긴 겹침 28자), 공백을 빼고 세면 2개(22자). 27B 모델의 출력에 맞춰 다시 고르지 않았다. 조문 대조는 다른 Claude Opus 세션이 따로 검토했다. 파일 안 author_note는 문장과 고르는 낱말을 모두 Claude Opus가 laws.jsonl의 조문을 보고 썼다고만 적고 v1(Claude Fable)과 Opus 세션이 읽은 라벨 표본·집계를 적지 않았으나 이 항목의 설명이 맞다(파일은 바이트 그대로 둠)",
+      "revision": "2026-11-29 작성 (제출물 caselib.json sha256:43e3db95c3115bf86470f0f1e6a617b5b8668ddb974a7fd7f9212bb43c71d1d3, 팀 계획 폴더의 사례집_v2.json·학습 저장소의 submission_v1t/caselib_v2.json과 같은 파일이며 둘 다 이 ZIP에 없음). 사례들이 출처로 적은 서로 다른 조문 47개(사례별 인용 62건)가 모두 laws.jsonl에 있음",
+      "license": "이 팀의 저작물. 조문 내용은 운영사 제공 laws.jsonl",
+      "use": "위험 항목마다 모델이 쓴 판단 근거의 낱말로 세부 사례를 골라 예방수칙과 출처(조문 1~2개)를 그 사례의 것으로 바꾼다(첫 27B 제출물 kwater_27b_v1.zip의 2026-11-29 리허설 200장: 위험 항목 174개 중 161개). 학습 라벨이 아니다"
+    },
+    {
+      "kind": "library",
+      "name": "exllamav3 1.6.7",
+      "source": "https://github.com/turboderp-org/exllamav3/releases/tag/v1.6.7",
+      "revision": "v1.6.7. 릴리스 휠 exllamav3-1.6.7+cu128.torch2.11.0-cp312-cp312-linux_x86_64.whl(sha256:84f48c3449dc045a80dd30d5710054ac8afe854a335a0f6f97559d16bf5edce5)을 '+' 뒤의 로컬 버전 표기를 뺀 이름으로 다시 묶음: 패키지 파일 내용은 그대로이고 dist-info 폴더 이름, METADATA의 Version 줄, RECORD만 고침(학습 저장소의 big/build_wheelhouse.py). 제출물 wheelhouse/exllamav3-1.6.7-cp312-cp312-linux_x86_64.whl sha256:fee667775216b2c258086f06d837dd0de77e60f468f5f3efc64b79359642e716",
+      "license": "MIT (휠 안 exllamav3-1.6.7.dist-info/licenses/LICENSE). 포함된 flash-linear-attention 코드(exllamav3/vendor/fla)는 파일 머리말에 MIT로 적혀 있음(휠에 그 라이선스 파일은 따로 없음). ROCm 빌드에서만 컴파일하는 rocm_wmma_gemm 코드(exllamav3/exllamav3_ext/rocm/vendor/rocm_wmma_gemm, 파일 9개)는 MIT(같은 폴더의 LICENSE)이며 CUDA 실행에서는 쓰지 않음",
+      "use": "EXL3 양자화 모델 추론 엔진. 제출물 triton_cache.tar는 이 엔진의 Triton 커널(포함된 flash-linear-attention 커널 포함)과 그 C 런처를 운영사 채점 이미지(NVIDIA L4, Triton 3.6.0) 안에서 미리 컴파일한 캐시이며, 파일 수와 sha256은 README.md 「구성」 표에 적음. 제출물 coop_autotune_v1.bin은 이 엔진이 NVIDIA L4에서 시간 측정으로 고른 EXL3 GEMM 커널 선택 기록(학습 저장소의 big/tune_probe.py로 만듦)이며, 실행 때 TMPDIR 아래로 복사해 쓴다(exl3_config.json tune_cache, 파일 sha256은 tune_cache_sha256에 적고 실행 때 다시 대조). 기록의 열쇠에 GPU의 SM 수와 세대가 들어 있어, SM 수나 세대가 L4와 다른 GPU에서는 맞는 기록이 없어 다시 시간 측정으로 고른다. 프리필 GEMM의 fp16 누산 선택은 exl3_config.json의 hgemm_f16acc 값 \"0\"(cuBLAS)으로 고정한다(EXL3_HGEMM_F16ACC)"
+    },
+    {
+      "kind": "library",
+      "name": "exllamav3 의존 패키지 11종",
+      "source": "https://pypi.org/ (판과 sha256은 requirements.lock, 휠 파일은 wheelhouse/)",
+      "revision": "annotated-types 0.8.0, llguidance 1.9.1, marisa-trie 1.4.1, markdown-it-py 4.3.0, mdurl 0.1.2, ninja 1.13.2, pydantic 2.14.4, pydantic-core 2.50.5, pygments 2.21.0, rich 15.0.0, typing-inspection 0.4.5",
+      "license": "휠 METADATA 기준: annotated-types MIT, llguidance MIT, marisa-trie MIT AND (BSD-2-Clause OR LGPL-2.1-or-later), markdown-it-py MIT, mdurl MIT, ninja Apache-2.0, pydantic MIT, pydantic-core MIT, Pygments BSD-2-Clause, rich MIT, typing-inspection MIT",
+      "use": "오프라인 설치(wheelhouse)"
+    },
+    {
+      "kind": "library",
+      "name": "채점 기본 이미지의 패키지 (제출물에 넣지 않음)",
+      "source": "운영사 채점 이미지(Ubuntu 24.04, Python 3.12, CUDA 12.8)",
+      "revision": "torch 2.11.0+cu128, triton 3.6.0, tokenizers 0.21.4, safetensors 0.8.0, pillow 11.3.0, numpy 2.2.6, pyyaml 6.0.4, typing-extensions 4.16.0 (2026-11-29 리허설 설치 기록 offline_install.log), jsonschema 4.26.0 (운영사 로컬 키트 README.txt 8절의 기본 이미지 패키지 목록)",
+      "license": "torch BSD-3-Clause, triton MIT, tokenizers Apache-2.0, safetensors Apache-2.0, pillow MIT-CMU, numpy BSD-3-Clause, pyyaml MIT, typing-extensions PSF-2.0, jsonschema MIT (triton은 설치본이 없어 메타데이터로 대조하지 못함)",
+      "use": "exllamav3 실행(exllamav3가 요구하는 패키지), 사진 읽기, 토크나이저, 가중치 읽기, 출력 줄 자체 검사(jsonschema, kw/rt/postprocess.py; 없으면 손으로 쓴 검사만 함)"
+    },
+    {
+      "kind": "library",
+      "name": "학습 환경 라이브러리 (제출물에 넣지 않음)",
+      "source": "학습 이미지 pytorch/pytorch:2.11.0-cuda12.8-cudnn9-devel(태그로 지정, digest 기록 없음)의 Python 3.12.3·torch·triton·torchvision, 그 위에 학습 저장소의 big/sandbox_train27.sh가 https://pypi.org/ 에서 설치",
+      "revision": "해시로 고정(학습 저장소의 colab/q35_requirements.lock): transformers 5.2.0, peft 0.19.1, fla-core 0.6.0, accelerate 1.10.1, huggingface-hub 1.33.0, tokenizers 0.22.2, einops 0.8.1, hf-xet 1.8.0, typing-extensions 4.16.0, anyio 4.16.0, click 8.5.1, h11 0.16.0, httpcore 1.0.9, httpx 0.29.0, typer-slim 0.21.1. 이미지: torch 2.11.0+cu128, triton 3.6.0, torchvision 0.26.0+cu128. 2026-11-29 학습 때 판을 고정하지 않고 설치한 것: safetensors 0.8.0, pillow 12.1.1, numpy 2.4.3, jsonschema 4.26.0(fold 0·1 학습 실행의 기록, 전체 데이터 실행은 기록 없음. 지금의 big/sandbox_train27.sh는 이 넷을 이 판으로 고정), regex·pyyaml·tqdm·requests·packaging·filelock·fsspec(어느 실행에도 판 기록 없음)",
+      "license": "transformers·peft·accelerate·huggingface-hub·tokenizers·hf-xet Apache-2.0, fla-core MIT, einops MIT, typing-extensions PSF-2.0, anyio MIT, click BSD-3-Clause, h11 MIT, httpcore BSD-3-Clause, httpx BSD-3-Clause, typer-slim MIT, torch BSD-3-Clause, triton MIT, torchvision BSD-3-Clause, safetensors Apache-2.0, pillow MIT-CMU, numpy BSD-3-Clause, jsonschema MIT, regex Apache-2.0 AND CNRI-Python, pyyaml MIT, tqdm MPL-2.0 AND MIT, requests Apache-2.0, packaging Apache-2.0 OR BSD-2-Clause, filelock MIT, fsspec BSD-3-Clause. 이 맥에 설치된 같은 패키지의 메타데이터로 대조함(판은 다를 수 있음). fla-core·triton·httpcore·httpx·typer-slim은 설치본이 없어 대조하지 못함",
+      "use": "LoRA 어댑터 학습(bf16, 기울기 체크포인팅)과 3-fold 어댑터 학습"
+    },
+    {
+      "kind": "library",
+      "name": "맥 전처리 라이브러리 (제출물에 넣지 않음)",
+      "source": "https://pypi.org/ (맥의 06_코드/.venv, CPU)",
+      "revision": "pillow 11.3.0(묶인 libjpeg-turbo 3.1.1; JPEG 사본을 만들 때 맥에 남긴 기록 data/val/build_info.json, 저장소와 이 ZIP에 없음), numpy 2.2.6, torch 2.11.0, transformers 4.57.1. 뒤의 셋은 DINOv2 특징을 뽑을 때(2026-11-27)와 fold를 다시 나눌 때(2026-11-28) 판을 기록하지 않아, 그때 맥 .venv에 있던 판을 적음(세 패키지의 dist-info가 그 전인 2026-11-27 22:16에 생겨 지금까지 그대로)",
+      "license": "pillow MIT-CMU(묶인 libjpeg-turbo 등의 라이선스는 pillow의 licenses/LICENSE에 함께 있음), numpy BSD-3-Clause, torch BSD-3-Clause, transformers Apache-2.0 (맥 .venv의 METADATA)",
+      "use": "학습 사진 PNG를 운영사 JPEG과 같은 양자화 표로 다시 저장(학습 저장소의 kw/evalinput.py, pillow), 학습 사진을 닮은 것끼리 묶어 fold 나누기(학습 저장소의 kw/groups.py: DINOv2-small을 transformers·torch로 CPU float32 실행, 지각 해시는 pillow·numpy)"
+    }
+  ]
+}

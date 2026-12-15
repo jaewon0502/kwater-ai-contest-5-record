@@ -1,0 +1,150 @@
+{
+ "usd_per_hour": 0.8,
+ "inputs": {
+  "targets_e1.json": {
+   "local": "dist/tiles27/targets.json",
+   "sha256": "b065d7a646de24ef05f3a6acd5d2f7819553fec65f7fb05f6a3faec122232781"
+  },
+  "thresholds_all.json": {
+   "local": "../06_코드_big/dist/oof27/thresholds.json",
+   "sha256": "50a0f1a0e1c19cf12963b2b23667c70932317822b06818389422e86702f5e47d"
+  },
+  "coop_autotune_v1.bin": {
+   "local": "../06_코드_big/dist/det27/out/tune_P1.bin",
+   "sha256": "79d8b851ecdd01d377a695408e066d343b866c0a2e6c4744eefb4300e145ba4a"
+  },
+  "triton_cache.tar": {
+   "local": "../06_코드_big/dist/final27_v2det/out/triton_cache.tar",
+   "sha256": "e406bcc7c63d5c6c57051ca295bd58898cefb1d893eca924edb5f894c5a54466"
+  }
+ },
+ "adapters": {
+  "f0": {
+   "local": "../06_코드_big/dist/l4_inputs/f0_e3_bf16.tar",
+   "sha256": "81848e1822b217a461aba79e35caec1355a593250bc426fde75eef80eb3c8a91"
+  },
+  "f1": {
+   "local": "../06_코드_big/dist/big27_1/out/adapter_e3_bf16.tar",
+   "sha256": "13b8a90a304f6db0b8cd6ab27351dabcc6dcebb0cf68bf28a63a74e713b1a00b"
+  },
+  "f2": {
+   "local": "../06_코드_big/dist/big27_2/out/adapter_e3_bf16.tar",
+   "sha256": "a6bf0c71a2179e2c8f45c3e978106c3e14b4c01b180145449cae9eb3bc2fff3a"
+  },
+  "all": {
+   "local": "../06_코드_big/dist/big27_all/out/adapter_e3_bf16.tar",
+   "sha256": "2a5f69edf220fba68db952e6fb55a3e2f63b996b01c2315b7a34687f91cd6135"
+  }
+ },
+ "name": "bundle1_r2_e1_time",
+ "note": "Bundle 1, second L4 job (12/02): the E1 tiles lost in r1b (a hung pull; the sandbox ended before its results were pulled). Per fold the 50 controls, then the tiles, kept under session C's registered validity (tiles27 --control-rule mean_dp: mean |dP| vs oof27 <= 0.01), as in gpu_batch27_e1.json. Then the 1024 time arm lost in r1b: time_setup (warm-up of arm e only) and time_e1.",
+ "deadline_sec": 9000,
+ "photos": {
+  "from_targets": [
+   "targets_e1.json"
+  ],
+  "val_folders": [
+   "bench200"
+  ]
+ },
+ "steps": [
+  {
+   "name": "e1_f0",
+   "timeout_sec": 3000,
+   "module": "big.tiles27",
+   "args": [
+    "run",
+    "--fold",
+    "0",
+    "--targets",
+    "/work/inputs/targets_e1.json",
+    "--val-dir",
+    "/work/kw_data/val",
+    "--model",
+    "/work/sub/model",
+    "--adapter",
+    "/work/adapters/f0",
+    "--work",
+    "/work/in",
+    "--out",
+    "/work/out/e1_f0",
+    "--control-rule",
+    "mean_dp"
+   ]
+  },
+  {
+   "name": "e1_f1",
+   "timeout_sec": 3000,
+   "module": "big.tiles27",
+   "args": [
+    "run",
+    "--fold",
+    "1",
+    "--targets",
+    "/work/inputs/targets_e1.json",
+    "--val-dir",
+    "/work/kw_data/val",
+    "--model",
+    "/work/sub/model",
+    "--adapter",
+    "/work/adapters/f1",
+    "--work",
+    "/work/in",
+    "--out",
+    "/work/out/e1_f1",
+    "--control-rule",
+    "mean_dp"
+   ]
+  },
+  {
+   "name": "e1_f2",
+   "timeout_sec": 3000,
+   "module": "big.tiles27",
+   "args": [
+    "run",
+    "--fold",
+    "2",
+    "--targets",
+    "/work/inputs/targets_e1.json",
+    "--val-dir",
+    "/work/kw_data/val",
+    "--model",
+    "/work/sub/model",
+    "--adapter",
+    "/work/adapters/f2",
+    "--work",
+    "/work/in",
+    "--out",
+    "/work/out/e1_f2",
+    "--control-rule",
+    "mean_dp"
+   ]
+  },
+  {
+   "name": "time_setup",
+   "timeout_sec": 1800,
+   "module": "big.time_arms27",
+   "args": [
+    "setup",
+    "--out",
+    "/work/out/time_setup",
+    "--warm-arms",
+    "e"
+   ]
+  },
+  {
+   "name": "time_e1",
+   "timeout_sec": 2000,
+   "module": "big.time_arms27",
+   "args": [
+    "run",
+    "--arm",
+    "e",
+    "--rep",
+    "1",
+    "--out",
+    "/work/out/time_e1"
+   ]
+  }
+ ]
+}

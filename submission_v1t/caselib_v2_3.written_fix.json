@@ -1,0 +1,36 @@
+{
+ "source": {
+  "path": "02_검증/사례집_v2_3/넘길묶음/caselib_v2_3.json",
+  "sha256": "1e99b6b3f0c9dee9ab95baa9d1634a70afccce0a2a4fef1afcdf21a0f67a3716"
+ },
+ "fixed": {
+  "path": "submission_v1t/caselib_v2_3.json",
+  "sha256": "cd90b9edc7105eb864d45f6ae9deffb10572de9a5614dc18a0e1855e9a13ad14"
+ },
+ "script": "big/fix_v23_written27.py",
+ "fields": {
+  "author_note": "same",
+  "cases": "same",
+  "law_source": "same",
+  "match_semantics": "same",
+  "rule": "same",
+  "version": "same",
+  "written": "changed"
+ },
+ "cases_identical": true,
+ "lines": {
+  "source": 2404,
+  "fixed": 2404,
+  "differing": 1
+ },
+ "written": {
+  "before": "2026-11-30 (v2.3 초안 셋째 판: v2 outcome_clean 판 c06f1d83 위에 사례 없는 항목용 새 사례 9건, 넓은 사례 앞의 좁은 사례 4건, 결과 문장 10건 고침, EL-OVER 조문·예방수칙 고침)",
+  "after": "2026-11-30 (v2.3: 작성자의 다섯째 판에서 FH-OPEN을 뺀 판. v2 outcome_clean 판 c06f1d83 위에 사례 없는 항목을 덮는 새 사례 9건, 넓은 사례(FH-EDGE, ST-FLOOR) 바로 앞의 좁은 사례 3건(FH-SCAFEDGE, FH-RAIL, ST-CABLE), 결과 문장 10건 고침(그중 EL-OVER는 바탕에서 비어 있던 칸을 새로 채움), EL-OVER 조문·예방수칙 고침. 이 written 칸은 조립 단계에서 사실에 맞게 고쳤다)"
+ },
+ "counts_from_the_file": {
+  "at_end": 9,
+  "narrow": 3,
+  "outcome_rewritten": 10,
+  "prevention_rewritten": 1
+ }
+}

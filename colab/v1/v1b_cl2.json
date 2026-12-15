@@ -1,0 +1,87 @@
+{
+ "tag": "v1b_cl2",
+ "variant": "B_thr",
+ "judge": "data/expb/judge/results.json",
+ "judge_folds": [
+  0,
+  1,
+  2
+ ],
+ "partial": false,
+ "adapter_run": "expB_v1h_v1c_all",
+ "epoch": 3,
+ "adapter_sha256": "bb7441494796fd71dccd972e910c9726d6bca7e767f1ac01ee63803612daf932",
+ "prompt": "prompts/system_prompt_v1c_h.txt",
+ "assets_json": "submission_v1t2/assets.json",
+ "readme": "submission_v1t2/README.md",
+ "config": {
+  "normal": {
+   "header_thresholds": {
+    "fall_height": 0.233883,
+    "slip_trip": 0.334733,
+    "caught_in_machine": 0.245481,
+    "struck_by_lifting": 0.130743,
+    "electrical_energy": 0.217931,
+    "fire_explosion": 0.302759,
+    "chemical_exposure": 0.205929,
+    "other": 0.150867
+   },
+   "text_mode": "caselib2",
+   "caselib_file": "caselib.json"
+  },
+  "min": {
+   "header_thresholds": {
+    "fall_height": 0.233883,
+    "slip_trip": 0.334733,
+    "caught_in_machine": 0.245481,
+    "struck_by_lifting": 0.130743,
+    "electrical_energy": 0.217931,
+    "fire_explosion": 0.302759,
+    "chemical_exposure": 0.205929,
+    "other": 0.150867
+   },
+   "text_mode": "min_text"
+  }
+ },
+ "forced": {
+  "epoch": 3,
+  "folds": [
+   0,
+   1,
+   2
+  ],
+  "thresholds": {
+   "f0": {
+    "fall_height": 0.3075,
+    "slip_trip": 0.3347,
+    "caught_in_machine": 0.2074,
+    "struck_by_lifting": 0.1563,
+    "electrical_energy": 0.1668,
+    "fire_explosion": 0.3153,
+    "chemical_exposure": 0.2229,
+    "other": 0.1735
+   },
+   "f1": {
+    "fall_height": 0.2122,
+    "slip_trip": 0.3488,
+    "caught_in_machine": 0.2634,
+    "struck_by_lifting": 0.1129,
+    "electrical_energy": 0.1696,
+    "fire_explosion": 0.25,
+    "chemical_exposure": 0.1929,
+    "other": 0.1482
+   },
+   "f2": {
+    "fall_height": 0.1921,
+    "slip_trip": 0.321,
+    "caught_in_machine": 0.2691,
+    "struck_by_lifting": 0.1261,
+    "electrical_energy": 0.3461,
+    "fire_explosion": 0.3479,
+    "chemical_exposure": 0.2028,
+    "other": 0.1331
+   }
+  }
+ },
+ "caselib_src": "submission_v1t/caselib_v2.json"
+}

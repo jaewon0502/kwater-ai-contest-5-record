@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "rule": "per hazard code: articles cited in the training labels that exist (active) in the statute file, most cited first, ties in statute order; one vote per hazard item",
+  "source": {
+    "labels": "train.jsonl",
+    "labels_sha256": "ab427fed4615b32627b76001e27124e99ae9202c855ba4170916ebe4fdc4de55",
+    "n_photos": 1045,
+    "n_hazard_items": 942,
+    "statutes": "laws.jsonl",
+    "statutes_sha256": "1408b69db444cf90b31f9bebb4a773a30fa4362739e50b22c95f3bbe0e75bd9d",
+    "law_name": "산업안전보건기준에 관한 규칙",
+    "law_version_id": "273603",
+    "effective_date": "2026-03-02",
+    "n_active_articles": 669
+  },
+  "cited_but_not_in_statute_file": {},
+  "codes": {
+    "fall_height": [
+      {
+        "id": "OSH-43",
+        "count": 181,
+        "title": "개구부 등의 방호 조치"
+      },
+      {
+        "id": "OSH-56",
+        "count": 24,
+        "title": "작업발판의 구조"
+      },
+      {
+        "id": "OSH-42",
+        "count": 9,
+        "title": "추락의 방지"
+      },
+      {
+        "id": "OSH-24",
+        "count": 8,
+        "title": "사다리식 통로 등의 구조"
+      },
+      {
+        "id": "OSH-45",
+        "count": 7,
+        "title": "지붕 위에서의 위험 방지"
+      },
+      {
+        "id": "OSH-68",
+        "count": 6,
+        "title": "이동식비계"
+      },
+      {
+        "id": "OSH-23",
+        "count": 3,
+        "title": "가설통로의 구조"
+      },
+      {
+        "id": "OSH-186",
+        "count": 3,
+        "title": "고소작업대 설치 등의 조치"
+      },
+      {
+        "id": "OSH-13",
+        "count": 2,
+        "title": "안전난간의 구조 및 설치요건"
+      },
+      {
+        "id": "OSH-46",
+        "count": 2,
+        "title": "승강설비의 설치"
+      },
+      {
+        "id": "OSH-86",
+        "count": 2,
+        "title": "탑승의 제한"
+      },
+      {
+        "id": "OSH-382",
+        "count": 2,
+        "title": "가설통로의 설치"
+      },
+      {
+        "id": "OSH-30",
+        "count": 1,
+        "title": "계단의 난간"
+      }
+    ],
+    "slip_trip": [
+      {
+        "id": "OSH-3",
+        "count": 284,
+        "title": "전도의 방지"
+      },
+      {
+        "id": "OSH-22",
+        "count": 57,
+        "title": "통로의 설치"
+      },
+      {
+        "id": "OSH-4",
+        "count": 5,
+        "title": "작업장의 청결"
+      },
+      {
+        "id": "OSH-27",
+        "count": 5,
+        "title": "계단의 폭"
+      },
+      {
+        "id": "OSH-21",
+        "count": 2,
+        "title": "통로의 조명"
+      },
+      {
+        "id": "OSH-315",
+        "count": 2,
+        "title": "통로바닥에서의 전선 등 사용 금지"
+      },
+      {
+        "id": "OSH-23",
+        "count": 1,
+        "title": "가설통로의 구조"
+      }
+    ],
+    "caught_in_machine": [
+      {
+        "id": "OSH-87",
+        "count": 31,
+        "title": "원동기ㆍ회전축 등의 위험 방지"
+      },
+      {
+        "id": "OSH-20",
+        "count": 5,
+        "title": "출입의 금지 등"
+      },
+      {
+        "id": "OSH-92",
+        "count": 5,
+        "title": "정비 등의 작업 시의 운전정지 등"
+      },
+      {
+        "id": "OSH-123",
+        "count": 4,
+        "title": "롤러기의 울 등 설치"
+      },
+      {
+        "id": "OSH-106",
+        "count": 2,
+        "title": "둥근톱기계의 톱날접촉예방장치"
+      },
+      {
+        "id": "OSH-121",
+        "count": 2,
+        "title": "사출성형기 등의 방호장치"
+      },
+      {
+        "id": "OSH-192",
+        "count": 2,
+        "title": "비상정지장치"
+      },
+      {
+        "id": "OSH-223",
+        "count": 2,
+        "title": "운전 중 위험 방지"
+      },
+      {
+        "id": "OSH-94",
+        "count": 1,
+        "title": "작업모 등의 착용"
+      },
+      {
+        "id": "OSH-99",
+        "count": 1,
+        "title": "운전위치 이탈 시의 조치"
+      },
+      {
+        "id": "OSH-103",
+        "count": 1,
+        "title": "프레스 등의 위험 방지"
+      },
+      {
+        "id": "OSH-122",
+        "count": 1,
+        "title": "연삭숫돌의 덮개 등"
+      },
+      {
+        "id": "OSH-127",
+        "count": 1,
+        "title": "선풍기 등에 의한 위험의 방지"
+      },
+      {
+        "id": "OSH-128",
+        "count": 1,
+        "title": "포장기계의 덮개 등"
+      },
+      {
+        "id": "OSH-205",
+        "count": 1,
+        "title": "붐 등의 강하에 의한 위험 방지"
+      },
+      {
+        "id": "OSH-224",
+        "count": 1,
+        "title": "수리 등 작업 시의 조치 등"
+      }
+    ],
+    "struck_by_lifting": [
+      {
+        "id": "OSH-14",
+        "count": 48,
+        "title": "낙하물에 의한 위험의 방지"
+      },
+      {
+        "id": "OSH-52",
+        "count": 8,
+        "title": "구축물등의 안전성 평가"
+      },
+      {
+        "id": "OSH-20",
+        "count": 6,
+        "title": "출입의 금지 등"
+      },
+      {
+        "id": "OSH-146",
+        "count": 6,
+        "title": "크레인 작업 시의 조치"
+      },
+      {
+        "id": "OSH-50",
+        "count": 5,
+        "title": "토사등에 의한 위험 방지"
+      },
+      {
+        "id": "OSH-172",
+        "count": 4,
+        "title": "접촉의 방지"
+      },
+      {
+        "id": "OSH-40",
+        "count": 3,
+        "title": "신호"
+      },
+      {
+        "id": "OSH-173",
+        "count": 3,
+        "title": "화물적재 시의 조치"
+      },
+      {
+        "id": "OSH-351",
+        "count": 3,
+        "title": "낙반 등에 의한 위험의 방지"
+      },
+      {
+        "id": "OSH-3",
+        "count": 2,
+        "title": "전도의 방지"
+      },
+      {
+        "id": "OSH-91",
+        "count": 2,
+        "title": "고장난 기계의 정비 등"
+      },
+      {
+        "id": "OSH-137",
+        "count": 2,
+        "title": "해지장치의 사용"
+      },
+      {
+        "id": "OSH-221-5",
+        "count": 1,
+        "title": "인양작업 시 조치"
+      },
+      {
+        "id": "OSH-340",
+        "count": 1,
+        "title": "굴착작업 시 위험방지"
+      }
+    ],
+    "electrical_energy": [
+      {
+        "id": "OSH-301",
+        "count": 31,
+        "title": "전기 기계ㆍ기구 등의 충전부 방호"
+      },
+      {
+        "id": "OSH-313",
+        "count": 17,
+        "title": "배선 등의 절연피복 등"
+      },
+      {
+        "id": "OSH-319",
+        "count": 6,
+        "title": "정전전로에서의 전기작업"
+      },
+      {
+        "id": "OSH-322",
+        "count": 2,
+        "title": "충전전로 인근에서의 차량ㆍ기계장치 작업"
+      },
+      {
+        "id": "OSH-315",
+        "count": 1,
+        "title": "통로바닥에서의 전선 등 사용 금지"
+      }
+    ],
+    "drowning_inundation": [
+      {
+        "id": "OSH-43",
+        "count": 1,
+        "title": "개구부 등의 방호 조치"
+      }
+    ],
+    "fire_explosion": [
+      {
+        "id": "OSH-241",
+        "count": 37,
+        "title": "화재위험작업 시의 준수사항"
+      },
+      {
+        "id": "OSH-20",
+        "count": 3,
+        "title": "출입의 금지 등"
+      },
+      {
+        "id": "OSH-243",
+        "count": 1,
+        "title": "소화설비"
+      },
+      {
+        "id": "OSH-245",
+        "count": 1,
+        "title": "화기사용 장소의 화재 방지"
+      },
+      {
+        "id": "OSH-356",
+        "count": 1,
+        "title": "용접 등 작업 시의 조치"
+      }
+    ],
+    "confined_space": [],
+    "chemical_exposure": [
+      {
+        "id": "OSH-4-2",
+        "count": 15,
+        "title": "분진의 흩날림 방지"
+      },
+      {
+        "id": "OSH-607",
+        "count": 1,
+        "title": "국소배기장치의 설치"
+      }
+    ],
+    "thermal_weather": [],
+    "other": [
+      {
+        "id": "OSH-52",
+        "count": 60,
+        "title": "구축물등의 안전성 평가"
+      },
+      {
+        "id": "OSH-200",
+        "count": 23,
+        "title": "접촉 방지"
+      },
+      {
+        "id": "OSH-20",
+        "count": 18,
+        "title": "출입의 금지 등"
+      },
+      {
+        "id": "OSH-14",
+        "count": 17,
+        "title": "낙하물에 의한 위험의 방지"
+      },
+      {
+        "id": "OSH-340",
+        "count": 14,
+        "title": "굴착작업 시 위험방지"
+      },
+      {
+        "id": "OSH-3",
+        "count": 12,
+        "title": "전도의 방지"
+      },
+      {
+        "id": "OSH-339",
+        "count": 11,
+        "title": "굴착면의 붕괴 등에 의한 위험방지"
+      },
+      {
+        "id": "OSH-50",
+        "count": 9,
+        "title": "토사등에 의한 위험 방지"
+      },
+      {
+        "id": "OSH-330",
+        "count": 9,
+        "title": "거푸집 및 동바리의 구조"
+      },
+      {
+        "id": "OSH-199",
+        "count": 5,
+        "title": "전도 등의 방지"
+      },
+      {
+        "id": "OSH-386",
+        "count": 5,
+        "title": "중량물의 구름 위험방지"
+      },
+      {
+        "id": "OSH-384",
+        "count": 4,
+        "title": "해체작업 시 준수사항"
+      },
+      {
+        "id": "OSH-51",
+        "count": 3,
+        "title": "구축물등의 안전 유지"
+      },
+      {
+        "id": "OSH-91",
+        "count": 3,
+        "title": "고장난 기계의 정비 등"
+      },
+      {
+        "id": "OSH-22",
+        "count": 2,
+        "title": "통로의 설치"
+      },
+      {
+        "id": "OSH-89",
+        "count": 2,
+        "title": "운전 시작 전 조치"
+      },
+      {
+        "id": "OSH-147",
+        "count": 2,
+        "title": "설계기준 준수"
+      },
+      {
+        "id": "OSH-172",
+        "count": 2,
+        "title": "접촉의 방지"
+      },
+      {
+        "id": "OSH-4",
+        "count": 1,
+        "title": "작업장의 청결"
+      },
+      {
+        "id": "OSH-54",
+        "count": 1,
+        "title": "비계의 재료"
+      },
+      {
+        "id": "OSH-87",
+        "count": 1,
+        "title": "원동기ㆍ회전축 등의 위험 방지"
+      },
+      {
+        "id": "OSH-341",
+        "count": 1,
+        "title": "매설물 등 파손에 의한 위험방지"
+      },
+      {
+        "id": "OSH-347",
+        "count": 1,
+        "title": "붕괴 등의 위험 방지"
+      },
+      {
+        "id": "OSH-351",
+        "count": 1,
+        "title": "낙반 등에 의한 위험의 방지"
+      },
+      {
+        "id": "OSH-392",
+        "count": 1,
+        "title": "하적단의 붕괴 등에 의한 위험방지"
+      }
+    ]
+  }
+}

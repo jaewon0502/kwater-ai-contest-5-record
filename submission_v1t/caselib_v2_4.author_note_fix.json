@@ -1,0 +1,31 @@
+{
+ "source": {
+  "path": "02_검증/사례집_v2_4/넘길묶음/caselib_v2_4.json",
+  "sha256": "88a10f559a700e75a00f4b69130b1af61ba10f55243c962f8da42384f7ba8895"
+ },
+ "fixed": {
+  "path": "submission_v1t/caselib_v2_4.json",
+  "sha256": "718459c50c96bddade8f65b2b3e118308fcbcb5c3899d39cdf7e25b58941b32c"
+ },
+ "script": "big/fix_v24_author_note27.py",
+ "fields": {
+  "author_note": "changed",
+  "cases": "same",
+  "law_source": "same",
+  "match_semantics": "same",
+  "rule": "same",
+  "version": "same",
+  "written": "same"
+ },
+ "cases_identical": true,
+ "author_note_rest_identical": true,
+ "lines": {
+  "source": 2817,
+  "fixed": 2817,
+  "differing": 1
+ },
+ "sentence": {
+  "before": "조문을 고르고 문장을 쓸 때 근거로 삼은 것은 laws.jsonl의 조문 본문과 일반적인 안전 상식뿐이다.",
+  "after": "문장을 쓸 때 근거로 삼은 것은 laws.jsonl의 조문 본문과 일반적인 안전 상식이다. 어떤 조문을 인용할지와 어느 장면을 나눌지를 정할 때는 학습 라벨에서 센 근거 조문 번호와 개수(사례별 상위 조문, 일치율)와 27B 3 fold 검증 기록의 판단 근거에서 센 낱말과 개수를 참고했고, 라벨 예방수칙의 길이·문장 수 분포도 봤다. 라벨 문장과 사진은 보지 않았다. (이 문장들은 조립 단계에서 사실에 맞게 고쳤다.)"
+ }
+}

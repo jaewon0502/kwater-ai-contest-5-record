@@ -1,0 +1,11 @@
+{
+  "model_dir": "base_model",
+  "adapter_dir": "adapter",
+  "prompt_file": "system_prompt.txt",
+  "laws_file": "laws.jsonl",
+  "batch_size": 16,
+  "max_new_tokens": 900,
+  "include_rare_codes": false,
+  "max_refs": 1,
+  "fake_model": ""
+}

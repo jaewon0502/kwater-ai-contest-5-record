@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "input_dir": "/work/d1/input/bench_fake10",
+  "output_dir": "/work/out/run/plain/output",
+  "codes": "major",
+  "allowed_codes": [
+    "fall_height",
+    "slip_trip",
+    "caught_in_machine",
+    "struck_by_lifting",
+    "electrical_energy",
+    "fire_explosion",
+    "chemical_exposure",
+    "other"
+  ],
+  "n_manifest": 10,
+  "n_law_ids": 3,
+  "kit": {
+    "valid": 10,
+    "total": 10,
+    "all_valid": true,
+    "exit_code": 0,
+    "stdout": "유효 결과 10/10\n"
+  },
+  "port": {
+    "valid": 10,
+    "file_error": "",
+    "stray": []
+  },
+  "reasons": {},
+  "extra_errors": [],
+  "warnings": []
+}

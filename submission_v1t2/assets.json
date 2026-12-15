@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "seed": 42,
+  "assets": [
+    {
+      "kind": "model",
+      "name": "Qwen3-VL-4B-Instruct",
+      "source": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "license": "Apache-2.0",
+      "use": "현장 사진 판정(우리가 학습한 LoRA 어댑터를 얹어 추론)"
+    },
+    {
+      "kind": "model",
+      "name": "직접 학습한 LoRA 어댑터 (실험 B, v1h 형식)",
+      "source": "대회 제공 학습 데이터로 이 팀이 학습 (06_코드/kw/train_lora.py). 운영사 공개 어댑터는 쓰지 않음",
+      "revision": "expB_v1h_v1c_all epoch-3: 기반 모델 위 LoRA r=16, alpha=32, 언어 모델 층만, 3에폭 198스텝, 시드 42, 학습 행 1,044개, 프롬프트 system_prompt_v1c_h.txt",
+      "license": "Apache-2.0 기반 모델 위에 학습한 어댑터. 학습 데이터는 대회 참가 목적 이용",
+      "use": "위험 유형별 Y/N 머리줄(Y 확률에 유형별 임계값을 걸어 판정)과 근거, 예방수칙, 가능성·중대성 점수 생성"
+    },
+    {
+      "kind": "data",
+      "name": "K-water 해커톤 학습 데이터",
+      "source": "참가자 공개 kwater-train.zip (train.jsonl, images/)",
+      "revision": "배포 데이터 1,045장 (운영사 표기 sha256:eb7c676df7f8d937dc89cefb1955072fb0c5a19f4419309e123a51e9a7e0ca5d)",
+      "license": "대회 참가 목적 이용 허용",
+      "use": "LoRA 어댑터 학습(1,044행), 위험 유형별 임계값 결정(같은 데이터의 3-fold 교차 검증 예측), 라벨 통계로 만든 코드별 기본 점수와 기본 법령 조문(kw/rt/hazard_defaults.json, kw/rt/law_defaults.json). 사진과 라벨 원문은 제출물에 넣지 않음"
+    },
+    {
+      "kind": "data",
+      "name": "산업안전보건기준에 관한 규칙 조문(laws.jsonl)",
+      "source": "운영사 제공 kwater-baseline.zip 의 assets/laws.jsonl 을 수정 없이 사용",
+      "revision": "법령 버전 273603, 시행 2026-03-02 (sha256:1408b69db444cf90b31f9bebb4a773a30fa4362739e50b22c95f3bbe0e75bd9d)",
+      "license": "대회 참가 목적 이용 허용",
+      "use": "출처(references)로 적는 조문 번호가 실제로 있는 조문인지 확인"
+    },
+    {
+      "kind": "data",
+      "name": "예방수칙 사례집 v2 (caselib.json)",
+      "source": "이 팀이 만든 고정 문장 47건. 문장과 고르는 낱말은 생성형 AI(Anthropic Claude Opus, Claude Code)로 제공된 laws.jsonl의 조문을 보고 썼다",
+      "revision": "03_계획/사례집_v2.json 그대로 (sha256:43e3db95c3115bf86470f0f1e6a617b5b8668ddb974a7fd7f9212bb43c71d1d3)",
+      "license": "이 팀의 저작물. 조문 내용은 운영사 제공 laws.jsonl",
+      "use": "위험 항목마다 모델이 쓴 판단 근거의 낱말로 세부 사례를 골라 예방수칙과 출처(조문 1~2개)를 그 사례의 것으로 바꾼다. 학습 라벨이 아니다"
+    },
+    {
+      "kind": "library",
+      "name": "transformers 4.57.1 외 4종",
+      "source": "https://pypi.org/",
+      "revision": "transformers==4.57.1, peft==0.17.1, accelerate==1.10.1, huggingface-hub==0.36.0, tokenizers==0.22.1",
+      "license": "Apache-2.0",
+      "use": "Qwen3-VL 지원 버전의 오프라인 설치(wheelhouse)"
+    }
+  ]
+}

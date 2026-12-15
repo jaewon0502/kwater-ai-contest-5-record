@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "seed": 42,
+  "assets": [
+    {
+      "kind": "model",
+      "name": "Qwen3-VL-4B-Instruct",
+      "source": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "license": "Apache-2.0",
+      "use": "현장 사진 판정(LoRA 어댑터를 얹어 추론)"
+    },
+    {
+      "kind": "model",
+      "name": "운영사 베이스라인 공개 LoRA 어댑터(3에폭)",
+      "source": "운영사 제공 kwater-baseline.zip 의 adapter/ 를 수정 없이 사용",
+      "revision": "epoch-3. 운영사 안내: 학습 시점 1,071장 중 1,070장으로 학습했고, 그중 출처 미확인 외부 사진 26장은 배포 데이터(1,045장)에 들어 있지 않습니다",
+      "license": "대회 참가 목적 이용 허용",
+      "use": "상태, 위험 유형, 근거, 예방수칙, 가능성·중대성 점수 출력"
+    },
+    {
+      "kind": "data",
+      "name": "K-water 해커톤 학습 데이터",
+      "source": "참가자 공개 kwater-train.zip (train.jsonl, images/)",
+      "revision": "배포 데이터 1,045장 (운영사 표기 sha256:eb7c676df7f8d937dc89cefb1955072fb0c5a19f4419309e123a51e9a7e0ca5d). 공개 어댑터는 운영사가 학습 시점 1,071장 중 1,070장으로 학습했고, 그중 출처 미확인 외부 사진 26장은 배포 데이터에 없습니다",
+      "license": "대회 참가 목적 이용 허용",
+      "use": "라벨 통계로 만든 코드별 기본 가능성·중대성 점수(kw/rt/hazard_defaults.json)와 코드별 기본 법령 조문(kw/rt/law_defaults.json). 사진과 라벨 원문은 제출물에 넣지 않음"
+    },
+    {
+      "kind": "data",
+      "name": "산업안전보건기준에 관한 규칙 조문(laws.jsonl)",
+      "source": "운영사 제공 kwater-baseline.zip 의 assets/laws.jsonl 을 수정 없이 사용",
+      "revision": "법령 버전 273603, 시행 2026-03-02 (sha256:1408b69db444cf90b31f9bebb4a773a30fa4362739e50b22c95f3bbe0e75bd9d)",
+      "license": "대회 참가 목적 이용 허용",
+      "use": "출처(references)로 적는 조문 번호가 실제로 있는 조문인지 확인"
+    },
+    {
+      "kind": "library",
+      "name": "transformers 4.57.1 외 4종",
+      "source": "https://pypi.org/",
+      "revision": "transformers==4.57.1, peft==0.17.1, accelerate==1.10.1, huggingface-hub==0.36.0, tokenizers==0.22.1",
+      "license": "Apache-2.0",
+      "use": "Qwen3-VL 지원 버전의 오프라인 설치(wheelhouse)"
+    }
+  ]
+}

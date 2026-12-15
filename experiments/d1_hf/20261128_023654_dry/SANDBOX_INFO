@@ -1,0 +1,5 @@
+sandbox=6b09bf4f6c5d61fff1896934
+mode=dry
+flavor=cpu-basic
+image=ghcr.io/jiwoochris/kwater-runtime@sha256:2e924d941c41876e9eb1de79a1af7eaf796aacb1210fb86f6ff3345cc7c58d64
+fetched=20261128_023654

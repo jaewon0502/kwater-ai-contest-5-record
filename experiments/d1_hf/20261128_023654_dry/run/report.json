@@ -1,0 +1,707 @@
+{
+  "schema": "kw.bench_baseline/1",
+  "label": "dry-fake-cpu-basic",
+  "measured_at_utc": "2026-11-27T17:36:06Z",
+  "baseline_dir": "/work/d1/kwater-baseline",
+  "input_dir": "/work/d1/input/bench_fake10",
+  "truth": "/work/d1/input/bench_fake10/truth.jsonl",
+  "laws": "/work/d1/kwater-baseline/assets/laws.jsonl",
+  "out_dir": "/work/out/run",
+  "n_photos": 10,
+  "passes_run_now": [
+    "plain",
+    "capture"
+  ],
+  "code_commit": "9c103a1932c3",
+  "input_identity": {
+    "manifest_sha256": "56c73face58f24350bfacea8532feb0312bacbf2ceaf7c3b1f541c227c4d4945",
+    "truth_sha256": "3cd4025cba9cd51547b95387d605ac56087fbcf54a0d7274244e98ee5681bda1"
+  },
+  "baseline_identity": {
+    "main.py": "d9b633cde11cf9bc5757fefcb82407a8a37d9163bc6a88a5a026165288e8c197",
+    "requirements.lock": "9c8edd63a28dff22f2538a5aa88a1bfdbf19689e7fe49a7d6143a65c934c6baa"
+  },
+  "baseline_dir_unchanged": true,
+  "baseline_dir_changes": [],
+  "baseline_env": {},
+  "ignored_baseline_env": [],
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "transformers": "4.52.4",
+      "peft": null,
+      "accelerate": "1.7.0",
+      "tokenizers": "0.21.4",
+      "huggingface-hub": "0.32.4",
+      "numpy": "2.2.6",
+      "pillow": "11.3.0",
+      "safetensors": "0.8.0",
+      "jsonschema": "4.26.0"
+    },
+    "torch": "2.11.0+cu128",
+    "cuda_available": false,
+    "cuda": "12.8",
+    "scoring_torch": "2.11.0+cu128",
+    "torch_matches_scoring_image": true,
+    "python_matches_scoring_image": true
+  },
+  "plain": {
+    "returncode": 0,
+    "timed_out": false,
+    "command": [
+      "/work/venv/bin/python",
+      "main.py",
+      "--input-dir",
+      "/work/d1/input/bench_fake10",
+      "--output-dir",
+      "/work/out/run/plain/output"
+    ],
+    "timing": {
+      "wall_sec": 0.482,
+      "wall_min": 0.01,
+      "n_photos": 10,
+      "per_photo_sec": 0.0482,
+      "n_progress_lines": 3,
+      "complete": true,
+      "load_sec": 0.278,
+      "generate_sec": 0.2,
+      "tail_sec": 0.004,
+      "generate_per_photo_sec": 0.02,
+      "steady_per_photo_sec": 0.0167,
+      "photos_done": 10,
+      "batches": [
+        {
+          "index": 0,
+          "n_photos": 4,
+          "done": 4,
+          "sec": 0.1,
+          "elapsed_sec": 0.1
+        },
+        {
+          "index": 1,
+          "n_photos": 4,
+          "done": 8,
+          "sec": 0.0,
+          "elapsed_sec": 0.1
+        },
+        {
+          "index": 2,
+          "n_photos": 2,
+          "done": 10,
+          "sec": 0.1,
+          "elapsed_sec": 0.2
+        }
+      ],
+      "batch_sec": {
+        "n": 3,
+        "first": 0.1,
+        "min": 0.0,
+        "median": 0.1,
+        "max": 0.1,
+        "mean": 0.07
+      }
+    },
+    "gpu": {
+      "available": false,
+      "reason": "nvidia-smi 가 없습니다",
+      "peak_mib": null
+    },
+    "parse_failures": {
+      "from_stdout": {
+        "valid": 8,
+        "total": 10,
+        "failed": 2
+      },
+      "from_sentinel": {
+        "count": 2,
+        "total": 10,
+        "ids": [
+          "a9e4bd7b47716899bb869abbdea9b9bb",
+          "e525395cfdea7c7f4dffe4531306701a"
+        ]
+      },
+      "methods_agree": true,
+      "rate": 0.2,
+      "sentinel_photos_with_true_hazard": 1,
+      "true_codes_lost": {
+        "struck_by_lifting": 1
+      }
+    },
+    "format": {
+      "ok": true,
+      "verdict": "10/10",
+      "kit_valid": 10,
+      "kit_total": 10,
+      "all_valid": true,
+      "file_error": "",
+      "n_extra_errors": 0,
+      "n_warnings": 0,
+      "extra_error_kinds": {},
+      "warning_kinds": {},
+      "codes_allowed": "major"
+    },
+    "score": {
+      "rule_score": 61.25,
+      "major8_score": 61.25,
+      "rule_macro_f1": 0.875,
+      "n_rule_codes": 8,
+      "n_images": 10,
+      "n_valid": 10,
+      "n_invalid": 0,
+      "n_missing": 0,
+      "n_exact_match": 9,
+      "exact_match": 0.9,
+      "status_confusion": {
+        "hazard": {
+          "hazard": 6,
+          "no_visible_hazard": 1,
+          "no_prediction": 0
+        },
+        "no_visible_hazard": {
+          "hazard": 0,
+          "no_visible_hazard": 3,
+          "no_prediction": 0
+        }
+      },
+      "per_code": {
+        "fall_height": {
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "support": 1,
+          "predicted": 1
+        },
+        "slip_trip": {
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2,
+          "predicted": 2
+        },
+        "caught_in_machine": {
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "support": 1,
+          "predicted": 1
+        },
+        "struck_by_lifting": {
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1,
+          "predicted": 0
+        },
+        "electrical_energy": {
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "support": 1,
+          "predicted": 1
+        },
+        "drowning_inundation": {
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "predicted": 0
+        },
+        "fire_explosion": {
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "support": 1,
+          "predicted": 1
+        },
+        "confined_space": {
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "predicted": 0
+        },
+        "chemical_exposure": {
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "support": 1,
+          "predicted": 1
+        },
+        "thermal_weather": {
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "predicted": 0
+        },
+        "other": {
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "support": 1,
+          "predicted": 1
+        }
+      },
+      "risk_agreement": {
+        "likelihood_exact": 1.0,
+        "likelihood_within1": 1.0,
+        "severity_exact": 1.0,
+        "severity_within1": 1.0,
+        "n": 8
+      },
+      "inflated": true
+    }
+  },
+  "reference": {
+    "public200_wall_sec": 4.358,
+    "public200_is_measured": false,
+    "organiser_reference_sec": 900,
+    "ratio_to_reference": 0.0048,
+    "plan_limit_sec": 1200,
+    "over_plan_limit": false,
+    "public_limit_sec": 1800,
+    "share_of_public_limit": 0.0024,
+    "private300_projected_sec": 6.398,
+    "private_limit_sec": 3600,
+    "share_of_private_limit": 0.0018,
+    "install_time_included": false,
+    "gpu_peak_mib": null,
+    "gpu_total_mib": null
+  },
+  "capture": {
+    "returncode": 0,
+    "timed_out": false,
+    "timing": {
+      "wall_sec": 0.487,
+      "wall_min": 0.01,
+      "n_photos": 10,
+      "per_photo_sec": 0.0487,
+      "n_progress_lines": 3,
+      "complete": true,
+      "load_sec": 0.282,
+      "generate_sec": 0.2,
+      "tail_sec": 0.005,
+      "generate_per_photo_sec": 0.02,
+      "steady_per_photo_sec": 0.0167,
+      "photos_done": 10,
+      "batches": [
+        {
+          "index": 0,
+          "n_photos": 4,
+          "done": 4,
+          "sec": 0.1,
+          "elapsed_sec": 0.1
+        },
+        {
+          "index": 1,
+          "n_photos": 4,
+          "done": 8,
+          "sec": 0.0,
+          "elapsed_sec": 0.1
+        },
+        {
+          "index": 2,
+          "n_photos": 2,
+          "done": 10,
+          "sec": 0.1,
+          "elapsed_sec": 0.2
+        }
+      ],
+      "batch_sec": {
+        "n": 3,
+        "first": 0.1,
+        "min": 0.0,
+        "median": 0.1,
+        "max": 0.1,
+        "mean": 0.07
+      }
+    },
+    "gpu": {
+      "available": false,
+      "reason": "nvidia-smi 가 없습니다",
+      "peak_mib": null
+    },
+    "raw": {
+      "path": "/work/out/run/raw/raw.jsonl",
+      "n_lines": 10,
+      "n_ids": 10,
+      "n_manifest_ids_without_raw": 0,
+      "order_matches_manifest": true,
+      "n_baseline_ok": 8,
+      "n_baseline_failed": 2,
+      "n_json_errors": 2,
+      "n_schema_errors": 0,
+      "agrees_with_stdout": true,
+      "complete": true,
+      "n_capture_errors": 0,
+      "torch_peak_gib": null
+    },
+    "baseline": {
+      "format": {
+        "ok": true,
+        "verdict": "10/10",
+        "kit_valid": 10,
+        "kit_total": 10,
+        "all_valid": true,
+        "file_error": "",
+        "n_extra_errors": 0,
+        "n_warnings": 0,
+        "extra_error_kinds": {},
+        "warning_kinds": {},
+        "codes_allowed": "major"
+      },
+      "score": {
+        "rule_score": 61.25,
+        "major8_score": 61.25,
+        "rule_macro_f1": 0.875,
+        "n_rule_codes": 8,
+        "n_images": 10,
+        "n_valid": 10,
+        "n_invalid": 0,
+        "n_missing": 0,
+        "n_exact_match": 9,
+        "exact_match": 0.9,
+        "status_confusion": {
+          "hazard": {
+            "hazard": 6,
+            "no_visible_hazard": 1,
+            "no_prediction": 0
+          },
+          "no_visible_hazard": {
+            "hazard": 0,
+            "no_visible_hazard": 3,
+            "no_prediction": 0
+          }
+        },
+        "per_code": {
+          "fall_height": {
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1
+          },
+          "slip_trip": {
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2,
+            "predicted": 2
+          },
+          "caught_in_machine": {
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1
+          },
+          "struck_by_lifting": {
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "support": 1,
+            "predicted": 0
+          },
+          "electrical_energy": {
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1
+          },
+          "drowning_inundation": {
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0
+          },
+          "fire_explosion": {
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1
+          },
+          "confined_space": {
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0
+          },
+          "chemical_exposure": {
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1
+          },
+          "thermal_weather": {
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0
+          },
+          "other": {
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1
+          }
+        },
+        "risk_agreement": {
+          "likelihood_exact": 1.0,
+          "likelihood_within1": 1.0,
+          "severity_exact": 1.0,
+          "severity_within1": 1.0,
+          "n": 8
+        },
+        "inflated": true
+      },
+      "parse_failures": {
+        "from_stdout": {
+          "valid": 8,
+          "total": 10,
+          "failed": 2
+        },
+        "from_sentinel": {
+          "count": 2,
+          "total": 10,
+          "ids": [
+            "a9e4bd7b47716899bb869abbdea9b9bb",
+            "e525395cfdea7c7f4dffe4531306701a"
+          ]
+        },
+        "methods_agree": true,
+        "rate": 0.2,
+        "sentinel_photos_with_true_hazard": 1,
+        "true_codes_lost": {
+          "struck_by_lifting": 1
+        }
+      }
+    },
+    "postprocess": {
+      "format": {
+        "ok": true,
+        "verdict": "10/10",
+        "kit_valid": 10,
+        "kit_total": 10,
+        "all_valid": true,
+        "file_error": "",
+        "n_extra_errors": 0,
+        "n_warnings": 0,
+        "extra_error_kinds": {},
+        "warning_kinds": {},
+        "codes_allowed": "major"
+      },
+      "score": {
+        "rule_score": 70.0,
+        "major8_score": 70.0,
+        "rule_macro_f1": 1.0,
+        "n_rule_codes": 8,
+        "n_images": 10,
+        "n_valid": 10,
+        "n_invalid": 0,
+        "n_missing": 0,
+        "n_exact_match": 10,
+        "exact_match": 1.0,
+        "status_confusion": {
+          "hazard": {
+            "hazard": 7,
+            "no_visible_hazard": 0,
+            "no_prediction": 0
+          },
+          "no_visible_hazard": {
+            "hazard": 0,
+            "no_visible_hazard": 3,
+            "no_prediction": 0
+          }
+        },
+        "per_code": {
+          "fall_height": {
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1
+          },
+          "slip_trip": {
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "support": 2,
+            "predicted": 2
+          },
+          "caught_in_machine": {
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1
+          },
+          "struck_by_lifting": {
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1
+          },
+          "electrical_energy": {
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1
+          },
+          "drowning_inundation": {
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0
+          },
+          "fire_explosion": {
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1
+          },
+          "confined_space": {
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0
+          },
+          "chemical_exposure": {
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1
+          },
+          "thermal_weather": {
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0
+          },
+          "other": {
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1
+          }
+        },
+        "risk_agreement": {
+          "likelihood_exact": 0.8888888888888888,
+          "likelihood_within1": 1.0,
+          "severity_exact": 0.8888888888888888,
+          "severity_within1": 1.0,
+          "n": 9
+        },
+        "inflated": true
+      },
+      "summary": {
+        "n_total": 10,
+        "n_hazard": 7,
+        "n_no_visible": 3,
+        "n_missing_output": 0,
+        "n_parse_failed": 2,
+        "n_salvaged": 1,
+        "n_fell_back_to_no_visible": 0,
+        "n_state_conflict": 0,
+        "n_items_kept": 9,
+        "n_items_dropped": {},
+        "rare_codes_dropped": {},
+        "n_clipped": 0,
+        "n_text_replaced": 1,
+        "n_selfcheck_failed": 0,
+        "n_internal_errors": 0,
+        "parse": {
+          "clean": 8,
+          "repaired": 2
+        },
+        "laws_source": "file"
+      }
+    },
+    "gain": {
+      "n_baseline_failed": 2,
+      "recovered_as_hazard": 1,
+      "n_code_sets_changed_among_baseline_ok": 0,
+      "rule_score_delta": 8.75,
+      "major8_score_delta": 8.75,
+      "tp_delta": {
+        "struck_by_lifting": 1
+      },
+      "fp_delta": {},
+      "recovered_with_a_true_code": 1
+    },
+    "submission_identical_to_plain": true,
+    "n_lines_differ_from_plain": 0,
+    "ids_differ_from_plain": []
+  },
+  "harness_elapsed_sec": 2.5,
+  "compute_units": {
+    "before": null,
+    "after": null,
+    "spent": null,
+    "per_hour": null,
+    "elapsed_min": null,
+    "elapsed_basis": null
+  },
+  "explog": {
+    "path": "/work/out/experiments_log.jsonl",
+    "time_utc": "2026-11-27T17:36:06+00:00",
+    "experiment": "d1_baseline_dry-fake-cpu-basic"
+  },
+  "notes": [
+    "점수는 부풀려진 값이다. 공개 어댑터는 이 검증 사진들과, 배포 데이터에 없는 26장으로 학습됐다.",
+    "시간에는 패키지 설치가 들어 있지 않다. 서버의 30분·60분 상한은 설치부터 잰다.",
+    "30분 상한을 실제로 판단하는 측정은 D2~D3에 우리 모델을 검증 fold 사진으로 돌린 값이다 (계획 4절).",
+    "CUDA GPU 없이 돌린 결과다. 시간과 메모리는 실측값이 아니다(가짜 베이스라인 시험).",
+    "사진이 10장이거나 실행이 끝나지 않아 200장 시간은 환산값이다."
+  ]
+}

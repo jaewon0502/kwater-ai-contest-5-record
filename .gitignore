@@ -1,0 +1,22 @@
+.venv/
+data/
+models/
+dist/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+*.zip
+*.safetensors
+*.npy
+*.npz
+*.pt
+*.bin
+kit_local/sample-input/images/
+kit_local/runs/
+monitor/snapshots/
+
+# 대회 사이트 사본·리더보드 기록 (외부 자료, 공개 저장소에 넣지 않음)
+monitor/site_ref_*/
+monitor/leaderboard_history.csv
+.venv-hf/

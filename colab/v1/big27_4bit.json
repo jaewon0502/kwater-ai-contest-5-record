@@ -1,0 +1,50 @@
+{
+ "tag": "big27",
+ "note": "Qwen/Qwen3.8-27B fold 0 LoRA (큰 모델 갈래, 02_검증/큰모델_실행가능성.md). colab/session_big27.sh 가 GPU 메모리로 big27.json(bf16, A100 80GB) 또는 이 파일(QLoRA NF4, A100 40GB·L4)을 고른다. 체크포인트 20스텝마다, Drive 보관",
+ "model": {
+  "repo": "Qwen/Qwen3.8-27B",
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "dir": "/content/models/Qwen3.8-27B"
+ },
+ "expect": {
+  "lora_modules": 496,
+  "trainable_parameters": 116727808,
+  "transformers": "5.2.0",
+  "peft": "0.19.1",
+  "fla_core": "0.6.0"
+ },
+ "train": {
+  "fold": 0,
+  "kw_tag": "big27",
+  "train_args": "--load-in-4bit"
+ },
+ "validate": {
+  "fold": 0,
+  "epochs": []
+ },
+ "jit_probe": {
+  "images": "",
+  "max_new_tokens": 8
+ },
+ "bench": {
+  "epoch": 3,
+  "header_thresholds_source": "colab/v1/q16q17.json q17.header_thresholds (v1b)",
+  "header_thresholds": {
+   "fall_height": 0.233883,
+   "slip_trip": 0.334733,
+   "caught_in_machine": 0.245481,
+   "struck_by_lifting": 0.130743,
+   "electrical_energy": 0.217931,
+   "fire_explosion": 0.302759,
+   "chemical_exposure": 0.205929,
+   "other": 0.150867
+  },
+  "runs": []
+ },
+ "korean": {
+  "from": "q21b_b8_p0",
+  "n": 25,
+  "folds_file": "splits/folds_v1_k3_seed42.json",
+  "fold": 0
+ }
+}

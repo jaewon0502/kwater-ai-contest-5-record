@@ -1,0 +1,189 @@
+{
+  "rule_score": 61.25,
+  "major8_score": 61.25,
+  "rule_macro_f1": 0.875,
+  "major8_macro_f1": 0.875,
+  "rule_codes": [
+    "fall_height",
+    "slip_trip",
+    "caught_in_machine",
+    "struck_by_lifting",
+    "electrical_energy",
+    "fire_explosion",
+    "chemical_exposure",
+    "other"
+  ],
+  "major8_codes": [
+    "fall_height",
+    "slip_trip",
+    "caught_in_machine",
+    "struck_by_lifting",
+    "electrical_energy",
+    "fire_explosion",
+    "chemical_exposure",
+    "other"
+  ],
+  "per_code": {
+    "fall_height": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "support": 1,
+      "predicted": 1
+    },
+    "slip_trip": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "support": 2,
+      "predicted": 2
+    },
+    "caught_in_machine": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "support": 1,
+      "predicted": 1
+    },
+    "struck_by_lifting": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "f1": 0.0,
+      "support": 1,
+      "predicted": 0
+    },
+    "electrical_energy": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "support": 1,
+      "predicted": 1
+    },
+    "drowning_inundation": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "f1": null,
+      "support": 0,
+      "predicted": 0
+    },
+    "fire_explosion": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "support": 1,
+      "predicted": 1
+    },
+    "confined_space": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "f1": null,
+      "support": 0,
+      "predicted": 0
+    },
+    "chemical_exposure": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "support": 1,
+      "predicted": 1
+    },
+    "thermal_weather": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "f1": null,
+      "support": 0,
+      "predicted": 0
+    },
+    "other": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "support": 1,
+      "predicted": 1
+    }
+  },
+  "fp_ids": {
+    "fall_height": [],
+    "slip_trip": [],
+    "caught_in_machine": [],
+    "struck_by_lifting": [],
+    "electrical_energy": [],
+    "drowning_inundation": [],
+    "fire_explosion": [],
+    "confined_space": [],
+    "chemical_exposure": [],
+    "thermal_weather": [],
+    "other": []
+  },
+  "fn_ids": {
+    "fall_height": [],
+    "slip_trip": [],
+    "caught_in_machine": [],
+    "struck_by_lifting": [
+      "a9e4bd7b47716899bb869abbdea9b9bb"
+    ],
+    "electrical_energy": [],
+    "drowning_inundation": [],
+    "fire_explosion": [],
+    "confined_space": [],
+    "chemical_exposure": [],
+    "thermal_weather": [],
+    "other": []
+  },
+  "n_images": 10,
+  "status_confusion": {
+    "hazard": {
+      "hazard": 6,
+      "no_visible_hazard": 1,
+      "no_prediction": 0
+    },
+    "no_visible_hazard": {
+      "hazard": 0,
+      "no_visible_hazard": 3,
+      "no_prediction": 0
+    }
+  },
+  "exact_match": 0.9,
+  "n_exact_match": 9,
+  "n_valid": 10,
+  "n_invalid": 0,
+  "n_missing": 0,
+  "n_stray": 0,
+  "invalid": {},
+  "missing_ids": [],
+  "stray": [],
+  "file_error": "",
+  "risk_agreement": {
+    "likelihood_exact": 1.0,
+    "likelihood_within1": 1.0,
+    "severity_exact": 1.0,
+    "severity_within1": 1.0,
+    "n": 8
+  },
+  "assumptions": [
+    "kw.kitcheck 가 무효로 본 줄과 manifest 에 있는데 줄이 없는 사진은 '예측 없음'(코드 0개)으로 채점했다. 그 사진의 정답 코드는 모두 FN 이 된다. 규정의 '그 줄만 무효'·'그 사진은 예측 없음(0점)'을 이렇게 읽은 것이고, 서버가 실제로 이렇게 계산하는지는 확인하지 못했다.",
+    "정답에도 예측에도 코드가 하나도 없으면 평균할 코드가 없다. 이때 Macro F1 은 0 으로 둔다 (규정에 정의가 없어 낮은 쪽으로 잡았다).",
+    "유효한 줄이 하나도 없거나 파일이 UTF-8 이 아니면 서버는 실행 전체를 0점(E06)으로 처리한다. 여기서는 file_error 에 사유를 적고 모든 사진을 예측 없음으로 채점한다.",
+    "major8_score 는 희귀 코드 3개(confined_space, drowning_inundation, thermal_weather)를 정답과 예측 양쪽에서 뺀 로컬 참고값이다. 서버 점수가 아니다.",
+    "LLM 평가 30점은 이 채점기에 없다. rule_score 의 만점은 70 이다."
+  ],
+  "inputs": {
+    "pred": [
+      "/work/out/run/capture/output/submission.jsonl"
+    ],
+    "truth": "/work/d1/input/bench_fake10/truth.jsonl",
+    "n_truth": 10,
+    "manifest_given": true
+  }
+}

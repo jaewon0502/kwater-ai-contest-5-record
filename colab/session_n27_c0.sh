@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# autopilot 작업 session:n27_c0 → colab/session_next27.sh (설정 colab/v1/next27_c0.json). tools/next27_configs.py 가 쓴 파일.
+KW_N27=c0 exec bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/session_next27.sh" "$@"

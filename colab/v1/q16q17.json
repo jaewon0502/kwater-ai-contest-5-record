@@ -1,0 +1,96 @@
+{
+ "tag": "q16q17",
+ "adapter_run": "expB_v1h_v1c_all",
+ "epoch": 3,
+ "adapter_sha256": "bb7441494796fd71dccd972e910c9726d6bca7e767f1ac01ee63803612daf932",
+ "q16": {
+  "folds": [
+   0,
+   1,
+   2
+  ],
+  "epoch": 3,
+  "out_tag": "fused47",
+  "thresholds": {
+   "f0": {
+    "fall_height": 0.366647,
+    "slip_trip": 0.338783,
+    "caught_in_machine": 0.215479,
+    "struck_by_lifting": 0.158735,
+    "electrical_energy": 0.166752,
+    "fire_explosion": 0.315319,
+    "chemical_exposure": 0.222887,
+    "other": 0.261891
+   },
+   "f1": {
+    "fall_height": 0.339963,
+    "slip_trip": 0.333996,
+    "caught_in_machine": 0.172261,
+    "struck_by_lifting": 0.140785,
+    "electrical_energy": 0.169633,
+    "fire_explosion": 0.249972,
+    "chemical_exposure": 0.192907,
+    "other": 0.293272
+   },
+   "f2": {
+    "fall_height": 0.326207,
+    "slip_trip": 0.324705,
+    "caught_in_machine": 0.211394,
+    "struck_by_lifting": 0.10387,
+    "electrical_energy": 0.346099,
+    "fire_explosion": 0.347862,
+    "chemical_exposure": 0.202819,
+    "other": 0.318879
+   }
+  },
+  "fusion_mode": "logit",
+  "fusion_weight_a": 0.5,
+  "fusion_codes": [
+   "fall_height",
+   "slip_trip",
+   "caught_in_machine",
+   "struck_by_lifting",
+   "other"
+  ],
+  "probe_dir": "/content/drive/MyDrive/kwater/code",
+  "probe_sha256": {
+   "f0": "a81ec2f9c2049e1d7add60c4728b788a8dc8d18cfa552d8a2a9dd0255d4e6763",
+   "f1": "8878377878385514a36f6cf0605a3fff724bece22073bf9a1dd3a2d829874eee",
+   "f2": "5a8ffe0dfa718ab5e12bda040103304253880699b931be04763aa1501c1989b4"
+  }
+ },
+ "q17": {
+  "header_thresholds": {
+   "fall_height": 0.233883,
+   "slip_trip": 0.334733,
+   "caught_in_machine": 0.245481,
+   "struck_by_lifting": 0.130743,
+   "electrical_energy": 0.217931,
+   "fire_explosion": 0.302759,
+   "chemical_exposure": 0.205929,
+   "other": 0.150867
+  },
+  "bench_runs": [
+   {
+    "tag": "q17_p8",
+    "args": "--pool-below 8"
+   }
+  ],
+  "fold0_forced": {
+   "thresholds": {
+    "fall_height": 0.3075,
+    "slip_trip": 0.3347,
+    "caught_in_machine": 0.2074,
+    "struck_by_lifting": 0.1563,
+    "electrical_energy": 0.1668,
+    "fire_explosion": 0.3153,
+    "chemical_exposure": 0.2229,
+    "other": 0.1735
+   },
+   "pools": [
+    8
+   ]
+  }
+ },
+ "plan_note": "11/28 23:10 지금_할_일.md: Q16 fold 3개 강제(코드별 융합) + 묶기 설정 하나(pool_below 8, 배치 16, 기본값)만. 다른 설정은 재지 않는다"
+}

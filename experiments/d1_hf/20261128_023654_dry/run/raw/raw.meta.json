@@ -1,0 +1,15 @@
+{
+  "raw_file": "raw.jsonl",
+  "n_rows": 10,
+  "n_captured": 10,
+  "n_baseline_ok": 8,
+  "n_capture_errors": 0,
+  "n_infer_calls": 1,
+  "complete": true,
+  "wrapped": [
+    "infer_batched",
+    "parse_prediction"
+  ],
+  "run_error": "",
+  "torch_peak_gib": null
+}

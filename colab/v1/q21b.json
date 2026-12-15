@@ -1,0 +1,69 @@
+{
+ "tag": "q21b",
+ "plan": "03_계획/지금_할_일.md 분류 갈래 1번: 8B 3 fold와 전체 학습, 그 위에 코드별 융합과 묶기 8. fold 0은 q21a(11/29)에서 끝남",
+ "model": {
+  "repo": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "local_dir": "/content/models/Qwen3-VL-8B-Instruct",
+  "license": "apache-2.0",
+  "index_total_size": 17534247392,
+  "safetensors_bytes": 17534339512,
+  "safetensors_sha256": {
+   "model-00001-of-00004.safetensors": "d5d0aef0eb170fc7453a296c43c0849a56f510555d3588e4fd662bb35490aefa",
+   "model-00002-of-00004.safetensors": "8be88fb5501e4d5719a6d4cc212e6a13480330e74f3e8c77daa1a68f199106b5",
+   "model-00003-of-00004.safetensors": "83de00eafe6e0d57ccd009dbcf71c9974d74df2f016c27afb7e95aafd16b2192",
+   "model-00004-of-00004.safetensors": "0a88b98e9f96270973f567e6a2c103ede6ccdf915ca3075e21c755604d0377a5"
+  },
+  "download_timeout_s": 5400
+ },
+ "bitsandbytes": [
+  {
+   "version": "0.50.2",
+   "sha256": "55348a9a4a21bfd99cf8c7b32fe67b4030ae5c2a05738e03c1747f65fa6ec283",
+   "dir": "/content/kw_bnb"
+  },
+  {
+   "version": "0.49.2",
+   "sha256": "54b771f06e1a3c73af5c7f16ccf0fc23a846052813d4b008d10cb6e017dd1c8c",
+   "dir": "/content/kw_bnb_0492"
+  }
+ ],
+ "embed": {
+  "encoder": "qwen3vl8b-tower",
+  "runs": [
+   {
+    "source": "val",
+    "dtype": "float32",
+    "variant": ""
+   },
+   {
+    "source": "val",
+    "dtype": "bfloat16",
+    "variant": "l4-bf16"
+   }
+  ]
+ },
+ "train": {
+  "kw_tag": "q21a8b",
+  "args": "--load-in-4bit --ckpt-every 22",
+  "expected_trainable_parameters": 43646976,
+  "order": [
+   "1",
+   "2",
+   "none"
+  ],
+  "note": "same recipe and tag as q21a fold 0 (expB_v1h_v1c_f0_q21a8b): fold 1, fold 2, then all 1,045 photos"
+ },
+ "validate": {
+  "folds": [
+   "1",
+   "2"
+  ],
+  "epoch": 3,
+  "out_tag": "hdr47",
+  "max_new_tokens": 47,
+  "batch_size": 8,
+  "note": "epoch 3 only (fixed before the run from q21a fold 0 and the 4B choice); unforced header, like q21a val_e3_hdr47"
+ },
+ "min_drive_free_gb": 6
+}

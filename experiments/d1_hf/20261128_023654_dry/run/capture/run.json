@@ -1,0 +1,50 @@
+{
+  "name": "capture",
+  "command": [
+    "/work/venv/bin/python",
+    "/work/d1/code/kw/bench_capture.py",
+    "--baseline-dir",
+    "/work/d1/kwater-baseline",
+    "--raw-out",
+    "/work/out/run/raw/raw.jsonl",
+    "--input-dir",
+    "/work/d1/input/bench_fake10",
+    "--output-dir",
+    "/work/out/run/capture/output"
+  ],
+  "cwd": "/work/d1/kwater-baseline",
+  "returncode": 0,
+  "timed_out": false,
+  "timeout_sec": 3600,
+  "wall_sec": 0.487,
+  "progress": [
+    {
+      "wall_sec": 0.382,
+      "done": 4,
+      "total": 10,
+      "elapsed_sec": 0.1
+    },
+    {
+      "wall_sec": 0.432,
+      "done": 8,
+      "total": 10,
+      "elapsed_sec": 0.1
+    },
+    {
+      "wall_sec": 0.482,
+      "done": 10,
+      "total": 10,
+      "elapsed_sec": 0.2
+    }
+  ],
+  "valid_outputs": {
+    "valid": 8,
+    "total": 10
+  },
+  "gpu": {
+    "available": false,
+    "reason": "nvidia-smi 가 없습니다",
+    "peak_mib": null
+  },
+  "has_submission": true
+}

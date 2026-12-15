@@ -1,0 +1,875 @@
+{
+  "schema": "kw.bench_baseline/1",
+  "label": "L4",
+  "measured_at_utc": "2026-11-27T17:55:27Z",
+  "baseline_dir": "/content/kwater-baseline",
+  "input_dir": "/content/kw_data/val/bench200",
+  "truth": "/content/kw_data/val/bench200/truth.jsonl",
+  "laws": "/content/kwater-baseline/assets/laws.jsonl",
+  "out_dir": "/content/runs/d1_baseline_L4",
+  "n_photos": 200,
+  "passes_run_now": [],
+  "code_commit": "d498bfad4ae5",
+  "input_identity": {
+    "manifest_sha256": "c02aea6676d3447e9610529049bfa5474f778d641ee4ecf6d95a8e729a5a3166",
+    "truth_sha256": "bf083b02b5580319cfc4fdd3647b24f428af078eaed010ef85fd25d6a094c778",
+    "evalinput_digest": "d7c18a192bf50ea78dfd68c9c017c628c6febeb83dde063fef8c818f44071a35",
+    "evalinput_encoder": "pil"
+  },
+  "baseline_identity": {
+    "main.py": "6dff3c44b5b0331a1085ddb69545d153510c13e670c4e163442f57d3dd1ae9c6",
+    "submission.py": "ca0e432aec43c4f363d5eb0171102ceb6c5488050367d2e973d8e0e648c9e0d5",
+    "risk_schema.py": "371150c38752183a56516b77d2132b12452a505bd3225884e19a0ba74909eadb",
+    "label_schema.py": "7670c6c878cef356429443da9792b934e3e586f2146955850d810db6805eb180",
+    "scripts/common.py": "e6caf28ed8d27e26210167c5a73c015da812c1470bab07744ee69f8d99e9895b",
+    "scripts/rag.py": "4fdd5046e93cf0689b40fdf209b9f8a5344a5dbe5a6ac43641c14a755043e640",
+    "system_prompt.txt": "74f1b537c11e61a285d3dbfbabb8a812793ef40e618eca611c21cbd973646f28",
+    "requirements.lock": "e14f1fe44e58786ad1284289b455ae9c482ef7659c7db5208a6c270f4623a517",
+    "adapter/adapter_config.json": "12e8e36562a7c234428a4ff31a981f5a6957fbdb622ee6165aa1a3765fd7e55b",
+    "adapter/adapter_model.safetensors": "24037dbe4b3a6e165e5023031e16fc2fb4a0b34a7d536a0fcd628bc0cf743093",
+    "base_model/config.json": "edac7703329133edfc53e46ac0081835144c99d7eebf28b71c732694d435224d"
+  },
+  "baseline_dir_unchanged": true,
+  "baseline_dir_changes": [],
+  "baseline_env": {},
+  "ignored_baseline_env": [],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "4.57.1",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "tokenizers": "0.22.1",
+      "huggingface-hub": "0.36.0",
+      "numpy": "2.4.6",
+      "pillow": "11.3.0",
+      "safetensors": "0.8.0",
+      "jsonschema": "4.26.0"
+    },
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda": "13.0",
+    "gpu": "NVIDIA L4",
+    "gpu_total_gib": 22.03,
+    "gpu_count": 1,
+    "bf16": true,
+    "scoring_torch": "2.11.0+cu128",
+    "torch_matches_scoring_image": false,
+    "python_matches_scoring_image": false
+  },
+  "plain": {
+    "returncode": 0,
+    "timed_out": false,
+    "command": [
+      "/usr/bin/python3",
+      "main.py",
+      "--input-dir",
+      "/content/kw_data/val/bench200",
+      "--output-dir",
+      "/content/runs/d1_baseline_L4/plain/output"
+    ],
+    "timing": {
+      "wall_sec": 857.422,
+      "wall_min": 14.29,
+      "n_photos": 200,
+      "per_photo_sec": 4.2871,
+      "n_progress_lines": 13,
+      "complete": true,
+      "load_sec": 21.055,
+      "generate_sec": 831.3,
+      "tail_sec": 5.088,
+      "generate_per_photo_sec": 4.1565,
+      "steady_per_photo_sec": 4.2391,
+      "photos_done": 200,
+      "batches": [
+        {
+          "index": 0,
+          "n_photos": 16,
+          "done": 16,
+          "sec": 51.3,
+          "elapsed_sec": 51.3
+        },
+        {
+          "index": 1,
+          "n_photos": 16,
+          "done": 32,
+          "sec": 244.4,
+          "elapsed_sec": 295.7
+        },
+        {
+          "index": 2,
+          "n_photos": 16,
+          "done": 48,
+          "sec": 52.0,
+          "elapsed_sec": 347.7
+        },
+        {
+          "index": 3,
+          "n_photos": 16,
+          "done": 64,
+          "sec": 49.8,
+          "elapsed_sec": 397.5
+        },
+        {
+          "index": 4,
+          "n_photos": 16,
+          "done": 80,
+          "sec": 42.3,
+          "elapsed_sec": 439.8
+        },
+        {
+          "index": 5,
+          "n_photos": 16,
+          "done": 96,
+          "sec": 62.5,
+          "elapsed_sec": 502.3
+        },
+        {
+          "index": 6,
+          "n_photos": 16,
+          "done": 112,
+          "sec": 54.6,
+          "elapsed_sec": 556.9
+        },
+        {
+          "index": 7,
+          "n_photos": 16,
+          "done": 128,
+          "sec": 48.0,
+          "elapsed_sec": 604.9
+        },
+        {
+          "index": 8,
+          "n_photos": 16,
+          "done": 144,
+          "sec": 47.4,
+          "elapsed_sec": 652.3
+        },
+        {
+          "index": 9,
+          "n_photos": 16,
+          "done": 160,
+          "sec": 50.6,
+          "elapsed_sec": 702.9
+        },
+        {
+          "index": 10,
+          "n_photos": 16,
+          "done": 176,
+          "sec": 51.7,
+          "elapsed_sec": 754.6
+        },
+        {
+          "index": 11,
+          "n_photos": 16,
+          "done": 192,
+          "sec": 50.8,
+          "elapsed_sec": 805.4
+        },
+        {
+          "index": 12,
+          "n_photos": 8,
+          "done": 200,
+          "sec": 25.9,
+          "elapsed_sec": 831.3
+        }
+      ],
+      "batch_sec": {
+        "n": 13,
+        "first": 51.3,
+        "min": 25.9,
+        "median": 50.8,
+        "max": 244.4,
+        "mean": 63.95
+      }
+    },
+    "gpu": {
+      "available": true,
+      "reason": "",
+      "peak_mib": 18560,
+      "peak_gib": 18.12,
+      "before_mib": 3,
+      "total_mib": 23034,
+      "peak_share_of_total": 0.8058,
+      "mean_utilisation_pct": 92.9,
+      "n_samples": 832,
+      "n_errors": 0,
+      "interval_sec": 1.0
+    },
+    "parse_failures": {
+      "from_stdout": {
+        "valid": 199,
+        "total": 200,
+        "failed": 1
+      },
+      "from_sentinel": {
+        "count": 1,
+        "total": 200,
+        "ids": [
+          "29c733813a08955e6116ce1f4758764c"
+        ]
+      },
+      "methods_agree": true,
+      "rate": 0.005,
+      "sentinel_photos_with_true_hazard": 1,
+      "true_codes_lost": {
+        "electrical_energy": 1
+      }
+    },
+    "format": {
+      "ok": true,
+      "verdict": "200/200",
+      "kit_valid": 200,
+      "kit_total": 200,
+      "all_valid": true,
+      "file_error": "",
+      "n_extra_errors": 0,
+      "n_warnings": 0,
+      "extra_error_kinds": {},
+      "warning_kinds": {},
+      "codes_allowed": "major"
+    },
+    "score": {
+      "rule_score": 36.4473,
+      "major8_score": 36.4473,
+      "rule_macro_f1": 0.520676,
+      "n_rule_codes": 8,
+      "n_images": 200,
+      "n_valid": 200,
+      "n_invalid": 0,
+      "n_missing": 0,
+      "n_exact_match": 99,
+      "exact_match": 0.495,
+      "status_confusion": {
+        "hazard": {
+          "hazard": 95,
+          "no_visible_hazard": 44,
+          "no_prediction": 0
+        },
+        "no_visible_hazard": {
+          "hazard": 9,
+          "no_visible_hazard": 52,
+          "no_prediction": 0
+        }
+      },
+      "per_code": {
+        "fall_height": {
+          "f1": 0.5789,
+          "tp": 22,
+          "fp": 11,
+          "fn": 21,
+          "support": 43,
+          "predicted": 33
+        },
+        "slip_trip": {
+          "f1": 0.6154,
+          "tp": 32,
+          "fp": 11,
+          "fn": 29,
+          "support": 61,
+          "predicted": 43
+        },
+        "caught_in_machine": {
+          "f1": 0.3636,
+          "tp": 2,
+          "fp": 0,
+          "fn": 7,
+          "support": 9,
+          "predicted": 2
+        },
+        "struck_by_lifting": {
+          "f1": 0.1176,
+          "tp": 1,
+          "fp": 2,
+          "fn": 13,
+          "support": 14,
+          "predicted": 3
+        },
+        "electrical_energy": {
+          "f1": 0.8,
+          "tp": 6,
+          "fp": 0,
+          "fn": 3,
+          "support": 9,
+          "predicted": 6
+        },
+        "drowning_inundation": {
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "predicted": 0
+        },
+        "fire_explosion": {
+          "f1": 0.8,
+          "tp": 6,
+          "fp": 1,
+          "fn": 2,
+          "support": 8,
+          "predicted": 7
+        },
+        "confined_space": {
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "predicted": 0
+        },
+        "chemical_exposure": {
+          "f1": 0.4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "support": 4,
+          "predicted": 1
+        },
+        "thermal_weather": {
+          "f1": null,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "predicted": 0
+        },
+        "other": {
+          "f1": 0.4898,
+          "tp": 12,
+          "fp": 5,
+          "fn": 20,
+          "support": 32,
+          "predicted": 17
+        }
+      },
+      "risk_agreement": {
+        "likelihood_exact": 0.5975609756097561,
+        "likelihood_within1": 0.9512195121951219,
+        "severity_exact": 0.8414634146341463,
+        "severity_within1": 1.0,
+        "n": 82
+      },
+      "inflated": true
+    }
+  },
+  "reference": {
+    "public200_wall_sec": 857.422,
+    "public200_is_measured": true,
+    "organiser_reference_sec": 900,
+    "ratio_to_reference": 0.9527,
+    "plan_limit_sec": 1200,
+    "over_plan_limit": false,
+    "public_limit_sec": 1800,
+    "share_of_public_limit": 0.4763,
+    "private300_projected_sec": 1275.637,
+    "private_limit_sec": 3600,
+    "share_of_private_limit": 0.3543,
+    "install_time_included": false,
+    "gpu_peak_mib": 18560,
+    "gpu_total_mib": 23034
+  },
+  "capture": {
+    "returncode": 0,
+    "timed_out": false,
+    "timing": {
+      "wall_sec": 849.936,
+      "wall_min": 14.17,
+      "n_photos": 200,
+      "per_photo_sec": 4.2497,
+      "n_progress_lines": 13,
+      "complete": true,
+      "load_sec": 19.279,
+      "generate_sec": 826.6,
+      "tail_sec": 4.028,
+      "generate_per_photo_sec": 4.133,
+      "steady_per_photo_sec": 4.2364,
+      "photos_done": 200,
+      "batches": [
+        {
+          "index": 0,
+          "n_photos": 16,
+          "done": 16,
+          "sec": 47.1,
+          "elapsed_sec": 47.1
+        },
+        {
+          "index": 1,
+          "n_photos": 16,
+          "done": 32,
+          "sec": 244.5,
+          "elapsed_sec": 291.6
+        },
+        {
+          "index": 2,
+          "n_photos": 16,
+          "done": 48,
+          "sec": 51.8,
+          "elapsed_sec": 343.4
+        },
+        {
+          "index": 3,
+          "n_photos": 16,
+          "done": 64,
+          "sec": 49.7,
+          "elapsed_sec": 393.1
+        },
+        {
+          "index": 4,
+          "n_photos": 16,
+          "done": 80,
+          "sec": 42.2,
+          "elapsed_sec": 435.3
+        },
+        {
+          "index": 5,
+          "n_photos": 16,
+          "done": 96,
+          "sec": 62.5,
+          "elapsed_sec": 497.8
+        },
+        {
+          "index": 6,
+          "n_photos": 16,
+          "done": 112,
+          "sec": 54.7,
+          "elapsed_sec": 552.5
+        },
+        {
+          "index": 7,
+          "n_photos": 16,
+          "done": 128,
+          "sec": 48.0,
+          "elapsed_sec": 600.5
+        },
+        {
+          "index": 8,
+          "n_photos": 16,
+          "done": 144,
+          "sec": 47.4,
+          "elapsed_sec": 647.9
+        },
+        {
+          "index": 9,
+          "n_photos": 16,
+          "done": 160,
+          "sec": 50.6,
+          "elapsed_sec": 698.5
+        },
+        {
+          "index": 10,
+          "n_photos": 16,
+          "done": 176,
+          "sec": 51.8,
+          "elapsed_sec": 750.3
+        },
+        {
+          "index": 11,
+          "n_photos": 16,
+          "done": 192,
+          "sec": 50.7,
+          "elapsed_sec": 801.0
+        },
+        {
+          "index": 12,
+          "n_photos": 8,
+          "done": 200,
+          "sec": 25.6,
+          "elapsed_sec": 826.6
+        }
+      ],
+      "batch_sec": {
+        "n": 13,
+        "first": 47.1,
+        "min": 25.6,
+        "median": 50.6,
+        "max": 244.5,
+        "mean": 63.58
+      }
+    },
+    "gpu": {
+      "available": true,
+      "reason": "",
+      "peak_mib": 18560,
+      "peak_gib": 18.12,
+      "before_mib": 3,
+      "total_mib": 23034,
+      "peak_share_of_total": 0.8058,
+      "mean_utilisation_pct": 93.9,
+      "n_samples": 824,
+      "n_errors": 0,
+      "interval_sec": 1.0
+    },
+    "raw": {
+      "path": "/content/runs/d1_baseline_L4/raw/raw.jsonl",
+      "n_lines": 200,
+      "n_ids": 200,
+      "n_manifest_ids_without_raw": 0,
+      "order_matches_manifest": true,
+      "n_baseline_ok": 199,
+      "n_baseline_failed": 1,
+      "n_json_errors": 1,
+      "n_schema_errors": 0,
+      "agrees_with_stdout": true,
+      "complete": true,
+      "n_capture_errors": 0,
+      "torch_peak_gib": {
+        "allocated": 14.898,
+        "reserved": 17.887
+      }
+    },
+    "baseline": {
+      "format": {
+        "ok": true,
+        "verdict": "200/200",
+        "kit_valid": 200,
+        "kit_total": 200,
+        "all_valid": true,
+        "file_error": "",
+        "n_extra_errors": 0,
+        "n_warnings": 0,
+        "extra_error_kinds": {},
+        "warning_kinds": {},
+        "codes_allowed": "major"
+      },
+      "score": {
+        "rule_score": 36.4473,
+        "major8_score": 36.4473,
+        "rule_macro_f1": 0.520676,
+        "n_rule_codes": 8,
+        "n_images": 200,
+        "n_valid": 200,
+        "n_invalid": 0,
+        "n_missing": 0,
+        "n_exact_match": 99,
+        "exact_match": 0.495,
+        "status_confusion": {
+          "hazard": {
+            "hazard": 95,
+            "no_visible_hazard": 44,
+            "no_prediction": 0
+          },
+          "no_visible_hazard": {
+            "hazard": 9,
+            "no_visible_hazard": 52,
+            "no_prediction": 0
+          }
+        },
+        "per_code": {
+          "fall_height": {
+            "f1": 0.5789,
+            "tp": 22,
+            "fp": 11,
+            "fn": 21,
+            "support": 43,
+            "predicted": 33
+          },
+          "slip_trip": {
+            "f1": 0.6154,
+            "tp": 32,
+            "fp": 11,
+            "fn": 29,
+            "support": 61,
+            "predicted": 43
+          },
+          "caught_in_machine": {
+            "f1": 0.3636,
+            "tp": 2,
+            "fp": 0,
+            "fn": 7,
+            "support": 9,
+            "predicted": 2
+          },
+          "struck_by_lifting": {
+            "f1": 0.1176,
+            "tp": 1,
+            "fp": 2,
+            "fn": 13,
+            "support": 14,
+            "predicted": 3
+          },
+          "electrical_energy": {
+            "f1": 0.8,
+            "tp": 6,
+            "fp": 0,
+            "fn": 3,
+            "support": 9,
+            "predicted": 6
+          },
+          "drowning_inundation": {
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0
+          },
+          "fire_explosion": {
+            "f1": 0.8,
+            "tp": 6,
+            "fp": 1,
+            "fn": 2,
+            "support": 8,
+            "predicted": 7
+          },
+          "confined_space": {
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0
+          },
+          "chemical_exposure": {
+            "f1": 0.4,
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "support": 4,
+            "predicted": 1
+          },
+          "thermal_weather": {
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0
+          },
+          "other": {
+            "f1": 0.4898,
+            "tp": 12,
+            "fp": 5,
+            "fn": 20,
+            "support": 32,
+            "predicted": 17
+          }
+        },
+        "risk_agreement": {
+          "likelihood_exact": 0.5975609756097561,
+          "likelihood_within1": 0.9512195121951219,
+          "severity_exact": 0.8414634146341463,
+          "severity_within1": 1.0,
+          "n": 82
+        },
+        "inflated": true
+      },
+      "parse_failures": {
+        "from_stdout": {
+          "valid": 199,
+          "total": 200,
+          "failed": 1
+        },
+        "from_sentinel": {
+          "count": 1,
+          "total": 200,
+          "ids": [
+            "29c733813a08955e6116ce1f4758764c"
+          ]
+        },
+        "methods_agree": true,
+        "rate": 0.005,
+        "sentinel_photos_with_true_hazard": 1,
+        "true_codes_lost": {
+          "electrical_energy": 1
+        }
+      }
+    },
+    "postprocess": {
+      "format": {
+        "ok": true,
+        "verdict": "200/200",
+        "kit_valid": 200,
+        "kit_total": 200,
+        "all_valid": true,
+        "file_error": "",
+        "n_extra_errors": 0,
+        "n_warnings": 0,
+        "extra_error_kinds": {},
+        "warning_kinds": {},
+        "codes_allowed": "major"
+      },
+      "score": {
+        "rule_score": 36.3616,
+        "major8_score": 36.3616,
+        "rule_macro_f1": 0.519452,
+        "n_rule_codes": 8,
+        "n_images": 200,
+        "n_valid": 200,
+        "n_invalid": 0,
+        "n_missing": 0,
+        "n_exact_match": 99,
+        "exact_match": 0.495,
+        "status_confusion": {
+          "hazard": {
+            "hazard": 96,
+            "no_visible_hazard": 43,
+            "no_prediction": 0
+          },
+          "no_visible_hazard": {
+            "hazard": 9,
+            "no_visible_hazard": 52,
+            "no_prediction": 0
+          }
+        },
+        "per_code": {
+          "fall_height": {
+            "f1": 0.5789,
+            "tp": 22,
+            "fp": 11,
+            "fn": 21,
+            "support": 43,
+            "predicted": 33
+          },
+          "slip_trip": {
+            "f1": 0.6154,
+            "tp": 32,
+            "fp": 11,
+            "fn": 29,
+            "support": 61,
+            "predicted": 43
+          },
+          "caught_in_machine": {
+            "f1": 0.3636,
+            "tp": 2,
+            "fp": 0,
+            "fn": 7,
+            "support": 9,
+            "predicted": 2
+          },
+          "struck_by_lifting": {
+            "f1": 0.1176,
+            "tp": 1,
+            "fp": 2,
+            "fn": 13,
+            "support": 14,
+            "predicted": 3
+          },
+          "electrical_energy": {
+            "f1": 0.8,
+            "tp": 6,
+            "fp": 0,
+            "fn": 3,
+            "support": 9,
+            "predicted": 6
+          },
+          "drowning_inundation": {
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0
+          },
+          "fire_explosion": {
+            "f1": 0.8,
+            "tp": 6,
+            "fp": 1,
+            "fn": 2,
+            "support": 8,
+            "predicted": 7
+          },
+          "confined_space": {
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0
+          },
+          "chemical_exposure": {
+            "f1": 0.4,
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "support": 4,
+            "predicted": 1
+          },
+          "thermal_weather": {
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0
+          },
+          "other": {
+            "f1": 0.48,
+            "tp": 12,
+            "fp": 6,
+            "fn": 20,
+            "support": 32,
+            "predicted": 18
+          }
+        },
+        "risk_agreement": {
+          "likelihood_exact": 0.5975609756097561,
+          "likelihood_within1": 0.9512195121951219,
+          "severity_exact": 0.8414634146341463,
+          "severity_within1": 1.0,
+          "n": 82
+        },
+        "inflated": true
+      },
+      "summary": {
+        "n_total": 200,
+        "n_hazard": 105,
+        "n_no_visible": 95,
+        "n_missing_output": 0,
+        "n_parse_failed": 1,
+        "n_salvaged": 1,
+        "n_fell_back_to_no_visible": 0,
+        "n_state_conflict": 0,
+        "n_items_kept": 113,
+        "n_items_dropped": {},
+        "rare_codes_dropped": {},
+        "n_clipped": 1,
+        "n_text_replaced": 1,
+        "n_selfcheck_failed": 0,
+        "n_internal_errors": 0,
+        "parse": {
+          "clean": 199,
+          "repaired": 1
+        },
+        "laws_source": "file"
+      }
+    },
+    "gain": {
+      "n_baseline_failed": 1,
+      "recovered_as_hazard": 1,
+      "n_code_sets_changed_among_baseline_ok": 0,
+      "rule_score_delta": -0.0857,
+      "major8_score_delta": -0.0857,
+      "tp_delta": {},
+      "fp_delta": {
+        "other": 1
+      },
+      "recovered_with_a_true_code": 0
+    },
+    "submission_identical_to_plain": true,
+    "n_lines_differ_from_plain": 0,
+    "ids_differ_from_plain": []
+  },
+  "harness_elapsed_sec": 1715.6,
+  "compute_units": {
+    "before": 99.45,
+    "after": 98.17,
+    "spent": 1.28,
+    "per_hour": 2.163,
+    "elapsed_min": 35.5,
+    "elapsed_basis": "argument"
+  },
+  "explog": {
+    "path": "/content/drive/MyDrive/kwater/d1/experiments_log.jsonl",
+    "time_utc": "2026-11-27T17:56:45+00:00",
+    "experiment": "d1_baseline_L4"
+  },
+  "notes": [
+    "점수는 부풀려진 값이다. 공개 어댑터는 이 검증 사진들과, 배포 데이터에 없는 26장으로 학습됐다.",
+    "시간에는 패키지 설치가 들어 있지 않다. 서버의 30분·60분 상한은 설치부터 잰다.",
+    "30분 상한을 실제로 판단하는 측정은 D2~D3에 우리 모델을 검증 fold 사진으로 돌린 값이다 (계획 4절).",
+    "torch 2.14.1+cu130 는 채점 이미지(2.11.0+cu128)와 다르다. 시간은 근사치다."
+  ]
+}

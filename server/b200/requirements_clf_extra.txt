@@ -1,0 +1,3 @@
+# EVA-02-L classifier only (tools/train_img_clf.py --model eva02): the runtime image's timm. Installed by run_all.sh env
+# with --no-deps after the pinned packages; a failure is logged and only the EVA jobs drop (their probe fails).
+timm==1.0.15 --hash=sha256:5a3dc460c24e322ecc7fd1f3e3eb112423ddee320cb059cc1956fbc9731748ef

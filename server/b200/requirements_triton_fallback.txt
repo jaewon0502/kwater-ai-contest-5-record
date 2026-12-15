@@ -1,0 +1,2 @@
+# Rung B of server/b200/run_all.sh: fla-core's Blackwell minimum (fla INSTALL.md), over torch 2.11's pinned triton 3.6.0.
+triton==3.7.1 --hash=sha256:7e40869937a68206ec70d7f25bb7ec6433cb083f9135e1f36dbd318dc449a728

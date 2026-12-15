@@ -1,0 +1,46 @@
+{
+  "name": "plain",
+  "command": [
+    "/work/venv/bin/python",
+    "main.py",
+    "--input-dir",
+    "/work/d1/input/bench_fake10",
+    "--output-dir",
+    "/work/out/run/plain/output"
+  ],
+  "cwd": "/work/d1/kwater-baseline",
+  "returncode": 0,
+  "timed_out": false,
+  "timeout_sec": 3600,
+  "wall_sec": 0.482,
+  "progress": [
+    {
+      "wall_sec": 0.377,
+      "done": 4,
+      "total": 10,
+      "elapsed_sec": 0.1
+    },
+    {
+      "wall_sec": 0.427,
+      "done": 8,
+      "total": 10,
+      "elapsed_sec": 0.1
+    },
+    {
+      "wall_sec": 0.478,
+      "done": 10,
+      "total": 10,
+      "elapsed_sec": 0.2
+    }
+  ],
+  "valid_outputs": {
+    "valid": 8,
+    "total": 10
+  },
+  "gpu": {
+    "available": false,
+    "reason": "nvidia-smi 가 없습니다",
+    "peak_mib": null
+  },
+  "has_submission": true
+}

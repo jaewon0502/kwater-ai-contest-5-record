@@ -1,0 +1,4 @@
+infer 4/10 0.1s
+infer 8/10 0.1s
+infer 10/10 0.2s
+valid model outputs 8/10

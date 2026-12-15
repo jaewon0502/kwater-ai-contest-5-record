@@ -1,0 +1,2 @@
+# torchvision for torch 2.11.0+cu128, installed by run_all.sh env only when the image has none (timm needs it).
+torchvision==0.26.0+cu128 --hash=sha256:ccf26b4b659cfce6f2208cb8326071d51c70219a34856dfdf468d1e19af52c0d

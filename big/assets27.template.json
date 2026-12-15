@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "seed": 42,
+  "assets": [
+    {
+      "kind": "model",
+      "name": "Qwen3.8-27B",
+      "source": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "license": "Apache-2.0",
+      "use": "기반 모델. LoRA 어댑터 학습(bf16)과, 머리줄 Y/N 두 토큰의 출력층 원본 가중치(yn_head.safetensors, 2행)"
+    },
+    {
+      "kind": "model",
+      "name": "Qwen3.8-27B EXL3 4.00bpw (turboderp 양자화본)",
+      "source": "https://huggingface.co/turboderp/Qwen3.8-27B-exl3",
+      "revision": "113cf7ab958054860e43fb7f3063b1af19171095 (가지 4.00bpw)",
+      "license": "Apache-2.0",
+      "use": "현장 사진 판정 추론(우리가 학습한 LoRA 어댑터를 실행 중에 얹음)"
+    },
+    {
+      "kind": "model",
+      "name": "직접 학습한 LoRA 어댑터 (실험 B, v1h 형식, Qwen3.8-27B)",
+      "source": "대회 제공 학습 데이터로 이 팀이 학습 (06_코드/kw/train_lora.py, Hugging Face 비공개 샌드박스 A100)",
+      "revision": "ADAPTER_REVISION",
+      "license": "Apache-2.0 기반 모델 위에 학습한 어댑터. 학습 데이터는 대회 참가 목적 이용",
+      "use": "위험 유형별 Y/N 머리줄(Y 확률에 유형별 임계값을 걸어 판정)과 근거, 예방수칙, 가능성·중대성 점수 생성"
+    },
+    {
+      "kind": "data",
+      "name": "K-water 해커톤 학습 데이터",
+      "source": "참가자 공개 kwater-train.zip (train.jsonl, images/)",
+      "revision": "배포 데이터 1,045장 (운영사 표기 sha256:eb7c676df7f8d937dc89cefb1955072fb0c5a19f4419309e123a51e9a7e0ca5d)",
+      "license": "대회 참가 목적 이용 허용",
+      "use": "LoRA 어댑터 학습(1,044행, Qwen3.8-27B), 위험 유형별 임계값 결정(같은 데이터의 3-fold 교차 검증 예측), 라벨 통계로 만든 코드별 기본 점수와 기본 법령 조문(kw/rt/hazard_defaults.json, kw/rt/law_defaults.json). 사진과 라벨 원문은 제출물에 넣지 않음"
+    },
+    {
+      "kind": "data",
+      "name": "산업안전보건기준에 관한 규칙 조문(laws.jsonl)",
+      "source": "운영사 제공 kwater-baseline.zip 의 assets/laws.jsonl 을 수정 없이 사용",
+      "revision": "법령 버전 273603, 시행 2026-03-02 (sha256:1408b69db444cf90b31f9bebb4a773a30fa4362739e50b22c95f3bbe0e75bd9d)",
+      "license": "대회 참가 목적 이용 허용",
+      "use": "출처(references)로 적는 조문 번호가 실제로 있는 조문인지 확인"
+    },
+    {
+      "kind": "data",
+      "name": "예방수칙 사례집 v2 (caselib.json)",
+      "source": "이 팀이 만든 고정 문장 47건. 문장과 고르는 낱말은 생성형 AI(Anthropic Claude Opus, Claude Code)로 제공된 laws.jsonl의 조문을 보고 썼다",
+      "revision": "03_계획/사례집_v2.json 그대로 (sha256:43e3db95c3115bf86470f0f1e6a617b5b8668ddb974a7fd7f9212bb43c71d1d3)",
+      "license": "이 팀의 저작물. 조문 내용은 운영사 제공 laws.jsonl",
+      "use": "위험 항목마다 모델이 쓴 판단 근거의 낱말로 세부 사례를 골라 예방수칙과 출처(조문 1~2개)를 그 사례의 것으로 바꾼다. 학습 라벨이 아니다"
+    },
+    {
+      "kind": "library",
+      "name": "exllamav3 1.6.7",
+      "source": "https://github.com/turboderp-org/exllamav3/releases/tag/v1.6.7",
+      "revision": "v1.6.7 (cu128·torch 2.11·cp312 휠, 파일 이름의 버전 꼬리만 없앤 것)",
+      "license": "MIT",
+      "use": "EXL3 양자화 모델 추론 엔진"
+    },
+    {
+      "kind": "library",
+      "name": "exllamav3 의존 패키지 11종",
+      "source": "https://pypi.org/",
+      "revision": "annotated-types 0.8.0, llguidance 1.9.1, marisa-trie 1.4.1, markdown-it-py 4.3.0, mdurl 0.1.2, ninja 1.13.2, pydantic 2.14.4, pydantic-core 2.50.5, pygments 2.21.0, rich 15.0.0, typing-inspection 0.4.5",
+      "license": "MIT / BSD / Apache-2.0 (패키지별)",
+      "use": "오프라인 설치(wheelhouse)"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+# jobs.txt (Gemini plan, planning 12/02 night; fixed priority list, no selection or soup on the server). One shared
+# queue: each free GPU takes the next line, so the file order is the priority. Format:
+#   tier  name  recipe  steps(comma-separated, server/vast_cls_v2.sh)  a100_hours  [KW_*=VALUE ...]
+# a100_hours: A100 time; run_all.sh divides it by the bench speed, then by the median speed of finished jobs, and
+# starts a job only if its estimated end is at least 45 min before the 12 h limit. Fold jobs score their epoch 2, 3
+# (and 4 with KW_V2_EPOCHS=4) adapters on the held-out fold (oof_fK). v2 keeps the A100 fold-0 recipe (3 epochs, the
+# 714-row external set) so its folds match.
+# 0. v2 fold 0 scored in bf16 here (no training): the A100 fold-0 epoch-3 and epoch-2 adapters (data.tar pre/, unpacked
+#    to runs/v2_f0/epoch-N by run_all.sh) on fold 0, so v2 has a B200 OOF on every fold. The name v2_f0 keeps it in the
+#    v2 group (no probe).
+1 v2_f0           v2 oof_f0  0.8  KW_PRE_RUN=v2_f0
+# 1. Vision classifiers: the all-data model first (the one shipped), then folds 0-2 (OOF), one job per backbone; each
+#    step stops cleanly after KW_CLF_MAX_MIN minutes, and the job estimate (3 A100-h) leaves room for all four steps.
+#    Two variants per backbone (one of them is shipped, chosen by 3-fold macro AP; prereg_zip_selection.md §9b):
+#    org = organizer rows only, e2o = the cleaned external rows first, then organizer only.
+1 clf_siglip2_org v2 clf_siglip2_org_all,clf_siglip2_org_f0,clf_siglip2_org_f1,clf_siglip2_org_f2  3.0  KW_CLF_MAX_MIN=30
+1 clf_dinov2_org  v2 clf_dinov2_org_all,clf_dinov2_org_f0,clf_dinov2_org_f1,clf_dinov2_org_f2      3.0  KW_CLF_MAX_MIN=30
+1 clf_siglip2_e2o v2 clf_siglip2_e2o_all,clf_siglip2_e2o_f0,clf_siglip2_e2o_f1,clf_siglip2_e2o_f2  3.5  KW_CLF_MAX_MIN=35
+1 clf_dinov2_e2o  v2 clf_dinov2_e2o_all,clf_dinov2_e2o_f0,clf_dinov2_e2o_f1,clf_dinov2_e2o_f2      3.5  KW_CLF_MAX_MIN=35
+# 2. noext (v2 without the external rows) folds 0-2 and all, and v2 seed 1 folds 1 and 2.
+2 noext_f0    v2 cand_f0,oof_f0     2.5  KW_V2_NOEXT=1
+2 noext_f1    v2 cand_f1,oof_f1     2.5  KW_V2_NOEXT=1
+2 noext_f2    v2 cand_f2,oof_f2     2.5  KW_V2_NOEXT=1
+2 noext_all   v2 full               2.6  KW_V2_NOEXT=1
+2 v2_f1       v2 cand_f1,oof_f1     3.4
+2 v2_f2       v2 cand_f2,oof_f2     3.4
+# 3. New VLM members, 4 epochs (e2, e3, e4 scored per fold), external rows cleaned by tools/ext_dedupe.py (406 of 714).
+#    cls: decision tokens 0.8 of the loss from epoch 1, no-hazard decision weight 2.0.
+3 cls_f0      v2 cand_f0,oof_f0     4.7  KW_V2_MIX=0.8 KW_V2_MIX_FROM=1 KW_V2_EPOCHS=4 KW_V2_EXT_SET=clean
+3 cls_f1      v2 cand_f1,oof_f1     4.7  KW_V2_MIX=0.8 KW_V2_MIX_FROM=1 KW_V2_EPOCHS=4 KW_V2_EXT_SET=clean
+3 cls_f2      v2 cand_f2,oof_f2     4.7  KW_V2_MIX=0.8 KW_V2_MIX_FROM=1 KW_V2_EPOCHS=4 KW_V2_EXT_SET=clean
+3 cls_all     v2 full               5.2  KW_V2_MIX=0.8 KW_V2_MIX_FROM=1 KW_V2_EPOCHS=4 KW_V2_EXT_SET=clean
+#    lowlr: lr 4e-5, LoRA r 32 (alpha 64), dropout 0.1.
+3 lowlr_f0    v2 cand_f0,oof_f0     4.7  KW_V2_LR=4e-5 KW_V2_LORA_R=32 KW_V2_LORA_DROPOUT=0.1 KW_V2_EPOCHS=4 KW_V2_EXT_SET=clean
+3 lowlr_f1    v2 cand_f1,oof_f1     4.7  KW_V2_LR=4e-5 KW_V2_LORA_R=32 KW_V2_LORA_DROPOUT=0.1 KW_V2_EPOCHS=4 KW_V2_EXT_SET=clean
+3 lowlr_f2    v2 cand_f2,oof_f2     4.7  KW_V2_LR=4e-5 KW_V2_LORA_R=32 KW_V2_LORA_DROPOUT=0.1 KW_V2_EPOCHS=4 KW_V2_EXT_SET=clean
+3 lowlr_all   v2 full               5.2  KW_V2_LR=4e-5 KW_V2_LORA_R=32 KW_V2_LORA_DROPOUT=0.1 KW_V2_EPOCHS=4 KW_V2_EXT_SET=clean
+#    curr: two-stage curriculum, 2 external-only epochs (cleaned set) then 2 organizer-only epochs, lr 4e-5, decision mix
+#    from epoch 3 (the trainer refuses a mix that starts inside the external stage); e3 and e4 scored (e1-e2 are
+#    header-only external adapters, never scored or collected).
+3 curr_f0     v2 cand_f0,oof_f0     2.6  KW_V2_EPOCHS=4 KW_V2_EXT_ONLY_EPOCHS=2 KW_V2_MIX_FROM=3 KW_V2_LR=4e-5 KW_V2_EXT_SET=clean
+3 curr_f1     v2 cand_f1,oof_f1     2.6  KW_V2_EPOCHS=4 KW_V2_EXT_ONLY_EPOCHS=2 KW_V2_MIX_FROM=3 KW_V2_LR=4e-5 KW_V2_EXT_SET=clean
+3 curr_f2     v2 cand_f2,oof_f2     2.6  KW_V2_EPOCHS=4 KW_V2_EXT_ONLY_EPOCHS=2 KW_V2_MIX_FROM=3 KW_V2_LR=4e-5 KW_V2_EXT_SET=clean
+3 curr_all    v2 full               2.9  KW_V2_EPOCHS=4 KW_V2_EXT_ONLY_EPOCHS=2 KW_V2_MIX_FROM=3 KW_V2_LR=4e-5 KW_V2_EXT_SET=clean
+# 3b. Two more classifier backbones (Gemini: four different backbones): ConvNeXt-L V1 384 (transformers) and EVA-02-L
+#     448 (timm 1.0.15; an install or import failure only drops these jobs through their probe).
+3 clf_convnext_org v2 clf_convnext_org_all,clf_convnext_org_f0,clf_convnext_org_f1,clf_convnext_org_f2  3.0  KW_CLF_MAX_MIN=30
+3 clf_eva02_org    v2 clf_eva02_org_all,clf_eva02_org_f0,clf_eva02_org_f1,clf_eva02_org_f2              3.0  KW_CLF_MAX_MIN=30
+3 clf_convnext_e2o v2 clf_convnext_e2o_all,clf_convnext_e2o_f0,clf_convnext_e2o_f1,clf_convnext_e2o_f2  3.5  KW_CLF_MAX_MIN=35
+3 clf_eva02_e2o    v2 clf_eva02_e2o_all,clf_eva02_e2o_f0,clf_eva02_e2o_f1,clf_eva02_e2o_f2              3.5  KW_CLF_MAX_MIN=35
+# 4. J: v2 + Claude sentences (no-hazard texts with negation replaced by the organizer's). J fold jobs also write their
+#    held-out fold sentences (gen/v2_fK_e3, kw.infer_val, at most 60 min, never fails the job; planning 12/03).
+4 j_f0        v2 cand_f0,oof_f0,gen_f0  4.1  KW_V2_TEXT=1 KW_GEN_FROM=self
+4 j_f1        v2 cand_f1,oof_f1,gen_f1  4.1  KW_V2_TEXT=1 KW_GEN_FROM=self
+4 j_f2        v2 cand_f2,oof_f2,gen_f2  4.1  KW_V2_TEXT=1 KW_GEN_FROM=self
+4 j_all       v2 full               4.1  KW_V2_TEXT=1
+# 4b. clsvis: the cls recipe plus LoRA on the vision tower's Linear layers (attn.qkv/proj, mlp fc1/fc2, merger); the
+#     runtime loads it only after session A's executor work (12/06+).
+4 clsvis_f0   v2 cand_f0,oof_f0     5.8  KW_V2_MIX=0.8 KW_V2_MIX_FROM=1 KW_V2_EPOCHS=4 KW_V2_EXT_SET=clean KW_V2_LORA_VISION=1
+4 clsvis_f1   v2 cand_f1,oof_f1     5.8  KW_V2_MIX=0.8 KW_V2_MIX_FROM=1 KW_V2_EPOCHS=4 KW_V2_EXT_SET=clean KW_V2_LORA_VISION=1
+4 clsvis_f2   v2 cand_f2,oof_f2     5.8  KW_V2_MIX=0.8 KW_V2_MIX_FROM=1 KW_V2_EPOCHS=4 KW_V2_EXT_SET=clean KW_V2_LORA_VISION=1
+4 clsvis_all  v2 full               6.4  KW_V2_MIX=0.8 KW_V2_MIX_FROM=1 KW_V2_EPOCHS=4 KW_V2_EXT_SET=clean KW_V2_LORA_VISION=1
+# 5. Last: v2 seed 1 on all data (Gemini: v2 tied at fold 0, so its full run may be skipped; on a slow server at
+#    about A100 speed the planning simulation drops it).
+5 v2_all      v2 full               3.9
+# 6. Queue end (time left): the curriculum with the cleaned XL external set (02_검증/외부라벨_XL_20261202/wide_clean,
+#    535 rows: fall 136 / other 87 positives, 312 negatives).
+6 currxl_f0   v2 cand_f0,oof_f0     2.7  KW_V2_EPOCHS=4 KW_V2_EXT_ONLY_EPOCHS=2 KW_V2_MIX_FROM=3 KW_V2_LR=4e-5 KW_V2_EXT_SET=xl
+6 currxl_f1   v2 cand_f1,oof_f1     2.7  KW_V2_EPOCHS=4 KW_V2_EXT_ONLY_EPOCHS=2 KW_V2_MIX_FROM=3 KW_V2_LR=4e-5 KW_V2_EXT_SET=xl
+6 currxl_f2   v2 cand_f2,oof_f2     2.7  KW_V2_EPOCHS=4 KW_V2_EXT_ONLY_EPOCHS=2 KW_V2_MIX_FROM=3 KW_V2_LR=4e-5 KW_V2_EXT_SET=xl
+6 currxl_all  v2 full               3.0  KW_V2_EPOCHS=4 KW_V2_EXT_ONLY_EPOCHS=2 KW_V2_MIX_FROM=3 KW_V2_LR=4e-5 KW_V2_EXT_SET=xl
+# 7. Lowest priority: fold sentences (full generation, kw.infer_val) of the last-epoch adapters of the v2 and noext
+#    fold jobs (planning 12/02, question B), for the J text-slot proxy score; each waits for its fold job. J's own fold
+#    sentences are written inside the J fold jobs (tier 4).
+7 gen_v2_f1     v2 gen_f1  0.5  KW_GEN_FROM=v2_f1
+7 gen_v2_f2     v2 gen_f2  0.5  KW_GEN_FROM=v2_f2
+7 gen_noext_f0  v2 gen_f0  0.5  KW_GEN_FROM=noext_f0
+7 gen_noext_f1  v2 gen_f1  0.5  KW_GEN_FROM=noext_f1
+7 gen_noext_f2  v2 gen_f2  0.5  KW_GEN_FROM=noext_f2

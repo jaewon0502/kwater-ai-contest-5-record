@@ -1,0 +1,41 @@
+{
+  "n_total": 10,
+  "n_hazard": 7,
+  "n_no_visible": 3,
+  "n_missing_output": 0,
+  "n_parse_failed": 2,
+  "n_salvaged": 1,
+  "n_fell_back_to_no_visible": 0,
+  "n_state_conflict": 0,
+  "n_items_kept": 9,
+  "n_items_dropped": {},
+  "rare_codes_dropped": {},
+  "n_clipped": 0,
+  "n_text_replaced": 1,
+  "n_refs_dropped": 0,
+  "n_refs_default": 0,
+  "n_scene_fallback": 0,
+  "n_selfcheck_failed": 0,
+  "n_internal_errors": 0,
+  "n_bad_image_ids": 0,
+  "n_duplicate_manifest_ids": 0,
+  "n_unused_raw": 0,
+  "parse": {
+    "clean": 8,
+    "repaired": 2
+  },
+  "codes": {
+    "caught_in_machine": 1,
+    "chemical_exposure": 1,
+    "electrical_energy": 1,
+    "fall_height": 1,
+    "fire_explosion": 1,
+    "other": 1,
+    "slip_trip": 2,
+    "struck_by_lifting": 1
+  },
+  "fell_back_ids": [],
+  "selfcheck_failed_ids": [],
+  "laws_source": "file",
+  "schema_check": "jsonschema"
+}

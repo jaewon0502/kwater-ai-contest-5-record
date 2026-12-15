@@ -1,0 +1,50 @@
+{
+ "tag": "n27_ab_all",
+ "note": "3단계: C2 + C3, 전체 데이터 (03_계획/다음학습_설계/실행절차.md)",
+ "model": {
+  "repo": "Qwen/Qwen3.8-27B",
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "dir": "/content/models/Qwen3.8-27B"
+ },
+ "expect": {
+  "lora_modules": 496,
+  "trainable_parameters": 116727808,
+  "transformers": "5.2.0",
+  "peft": "0.19.1",
+  "fla_core": "0.6.0"
+ },
+ "jit_probe": {
+  "images": "",
+  "max_new_tokens": 8
+ },
+ "bench": {
+  "epoch": 3,
+  "header_thresholds_source": "colab/v1/q16q17.json q17.header_thresholds (v1b)",
+  "header_thresholds": {
+   "fall_height": 0.233883,
+   "slip_trip": 0.334733,
+   "caught_in_machine": 0.245481,
+   "struck_by_lifting": 0.130743,
+   "electrical_energy": 0.217931,
+   "fire_explosion": 0.302759,
+   "chemical_exposure": 0.205929,
+   "other": 0.150867
+  },
+  "runs": []
+ },
+ "korean": {
+  "from": "q21b_b8_p0",
+  "n": 25,
+  "folds_file": "splits/folds_v1_k3_seed42.json",
+  "fold": 0
+ },
+ "train": {
+  "fold": "none",
+  "kw_tag": "n27ab",
+  "train_args": "--max-pixels 1048576 --decision-mix 0.2 --log-decision-loss"
+ },
+ "validate": {
+  "fold": 0,
+  "epochs": []
+ }
+}

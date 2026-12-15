@@ -1,0 +1,3 @@
+# Rehearsal only (server/hf_b200_rehearsal.sh): one short job through the queue, the timeout, the per-job collect
+# and the package step. Two training steps of fold 1, then stop.
+1 rh_f1  v2 cand_f1  0.2  KW_TRAIN_MAX_STEPS=2
